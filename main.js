@@ -142,8 +142,16 @@
 
   /* ---------- ventana de una serie ---------- */
   var abierta = null, filtro = "", dlg = $("#serie"), foco = null;
+  /* cada serie lleva su color arriba; la letra pasa a blanca si el fondo es oscuro */
+  function pintaCab(s) {
+    var C = window.PEZ_COLORES || {}, L = ["#ffb3cf", "#a9dcf5", "#a8dc7a", "#ffae52", "#cdb6f0", "#7ed3d8"], i = 0;
+    s.k.split("").forEach(function (x) { i += x.charCodeAt(0); });
+    var h = C[s.n] || L[i % L.length], v = [1, 3, 5].map(function (p) { var x = parseInt(h.substr(p, 2), 16) / 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+    dlg.style.setProperty("--serie", h); dlg.classList.toggle("oscura", .2126 * v[0] + .7152 * v[1] + .0722 * v[2] < .2);
+  }
   function serie() {
     var s = abierta; if (!s) return;
+    pintaCab(s);
     $("#serieH").textContent = nS(s);
     $("#sFiltro").innerHTML = [["", "f_todos"], ["t", "f_tengo"], ["b", "f_busco"], ["0", "f_nada"]].map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (x[0] === filtro) + '">' + t(x[1]) + "</button>"; }).join("");
     var l = s.d.filter(function (d) { return !filtro || (filtro === "0" ? !M[d.id] : M[d.id] === filtro); });
@@ -320,7 +328,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261227k";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261227m";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
