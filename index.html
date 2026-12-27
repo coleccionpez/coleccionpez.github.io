@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuántos PEZ tienes?</title>
+<meta name="description" content="Catálogo de dispensadores PEZ con foto para marcar los que tienes y los que buscas. En castellano y en inglés.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e4213b'/><rect x='14' y='34' width='72' height='32' rx='9' fill='%23ffd400'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilos.css?v=20261227h">
+<script defer src="catalogo.js?v=20261227h"></script>
+<script defer src="idiomas.js?v=20261227h"></script>
+<script defer src="main.js?v=20261227h"></script>
+<script defer src="cuenta-config.js?v=20261227h"></script>
+<script defer src="cuenta.js?v=20261227h"></script>
+</head>
+<body>
+<div class="nav">
+  <nav data-ta="nav" aria-label="Secciones">
+    <a href="#coleccion" data-t="n_est">Estantería</a><a href="#lista"><span data-t="n_lista">Mi lista</span> <b class="num" id="numLista" hidden></b></a><a href="#novedades" data-t="n_nuevo">Lo nuevo</a><a href="#historia" data-t="n_hist">Historia</a>
+  </nav>
+  <div class="nav-d"><button type="button" class="a-bot" id="aBoton" hidden></button><div class="lang" role="group" data-ta="idioma" aria-label="Idioma"><button type="button" data-l="es" lang="es" title="Castellano">ES</button><button type="button" data-l="en" lang="en" title="English">EN</button></div></div>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="hero-txt">
+    <h1 data-t="h1">¿Cuántos <em>PEZ</em> tienes?</h1>
+    <div class="hero-lado">
+      <p class="lead" id="lead">Marca los que tienes, apunta los que buscas y lleva la cuenta.</p>
+      <p class="acc"><a class="btn" href="#coleccion" data-t="ir">Ir a la estantería</a><a class="btn claro" href="#lista" id="verLista" data-t="verlista" hidden>Ver mi lista</a></p>
+      <p class="llevas" id="llevas" hidden></p>
+    </div>
+  </div>
+  <div class="grupo" id="grupo"></div>
+</header>
+
+<main>
+<section class="sec coleccion" id="coleccion">
+  <div class="cab"><h2 data-t="est_h">La estantería</h2><p data-t="est_p">Pulsa una serie para ver todos sus dispensadores y marcar los tuyos.</p></div>
+  <div class="filtros">
+    <label class="busca"><span class="vh" data-t="buscar_l">Buscar serie o personaje</span><input id="q" type="search" data-tp="buscar" placeholder="Buscar serie o personaje…" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+    <button type="button" class="btn" data-crea data-t="crear">Añadir un PEZ</button>
+  </div>
+  <p class="cuenta" id="cuenta" aria-live="polite"></p>
+  <ul class="balda" id="balda"></ul>
+  <div id="hallados" hidden><h3 class="h3" data-t="encontrados">Dispensadores que coinciden</h3><ul class="fichas" id="hallFichas"></ul></div>
+  <p class="falta"><span data-t="c_p">¿Tienes uno que no está aquí? Crea su ficha.</span> <button type="button" class="btn" data-crea data-t="crear">Añadir un PEZ</button></p>
+</section>
+
+<section class="sec lista" id="lista">
+  <div class="cab"><h2 data-t="lis_h">Mi lista</h2><p data-t="lis_p">Todo lo que vas marcando se junta aquí.</p></div>
+  <div class="barra">
+    <div class="chips" id="pestanas"><button type="button" data-v="b" aria-pressed="true"></button><button type="button" data-v="t" aria-pressed="false"></button></div>
+    <label><span class="vh" data-t="serie">Serie</span><select id="fSerie"></select></label>
+    <button type="button" class="btn" id="copiar" data-t="copiar">Copiar la lista</button>
+    <button type="button" class="enl" id="guardar" data-t="guardar">Guardar una copia</button>
+    <button type="button" class="enl" id="cargar" data-t="cargar">Cargar una copia</button><input type="file" id="archivo" accept=".json,application/json" hidden>
+  </div>
+  <ul class="fichas" id="misFichas"></ul>
+  <button type="button" class="btn mas" id="masLista" hidden></button>
+</section>
+
+<section class="sec novedades" id="novedades">
+  <div class="cab"><h2 data-t="nov_h">Lo nuevo de 2025</h2><p id="novP"></p><p class="novc" id="novC"></p></div>
+  <div class="nuevos" id="nuevos"></div>
+  <button type="button" class="btn mas" id="masNov"></button>
+</section>
+
+<section class="sec historia" id="historia">
+  <div class="cab"><h2 data-t="his_h">Casi cien años de caramelos</h2><p data-t="his_p">PEZ cumple un siglo en 2027.</p></div>
+  <ol class="linea">
+    <li><b>1927</b><p data-t="h1927"></p></li><li><b>1949</b><p data-t="h1949"></p></li><li><b>1952</b><p data-t="h1952"></p></li><li><b>1957</b><p data-t="h1957"></p></li><li><b>1987</b><p data-t="h1987"></p></li><li><b>2011</b><p data-t="h2011"></p></li><li><b>2027</b><p data-t="h2027"></p></li>
+  </ol>
+  <div class="doce"><div class="tira" id="tira" aria-hidden="true"></div><p data-t="doce"></p></div>
+</section>
+</main>
+<footer><p data-t="pie1"></p><p data-t="pie2"></p><p id="aPriv" hidden><button type="button" class="enl" data-priv data-t="priv_l"></button></p></footer>
+
+<dialog class="serie" id="serie" aria-labelledby="serieH">
+  <div class="s-cab">
+    <div class="s-top"><button type="button" class="btn" id="cerrar" data-t="cerrar">Volver a la estantería</button><span class="s-nav"><button type="button" id="ant" data-ta="ant" aria-label="Serie anterior">←</button><button type="button" id="sig" data-ta="sig" aria-label="Serie siguiente">→</button></span></div>
+    <h2 id="serieH" tabindex="-1"></h2>
+    <div class="s-prog"><span class="pista"><i id="serieBar"></i></span><b id="serieN"></b></div>
+    <div class="s-acc"><div class="chips" id="sFiltro"></div><span class="s-tod"><button type="button" class="enl" id="todosT" data-t="todos_t"></button><button type="button" class="enl" id="todosB" data-t="todos_b"></button><button type="button" class="enl" data-crea data-t="crear"></button></span></div>
+  </div>
+  <ul class="fichas" id="serieFichas"></ul>
+</dialog>
+<dialog class="crear" id="crear" aria-labelledby="cH">
+  <form id="fCrear" novalidate>
+    <h2 id="cH"></h2>
+    <div class="c-cuerpo">
+      <div class="c-foto"><img id="cFoto" width="300" height="300" alt=""><button type="button" class="btn" id="cElige"></button><button type="button" class="enl" id="cQuita" data-t="c_quita"></button><input type="file" id="cArchivo" accept="image/*" hidden></div>
+      <div class="c-datos">
+        <label><span data-t="c_n"></span><input name="n" maxlength="60" autocomplete="off" required></label>
+        <label><span data-t="c_s"></span><input name="s" maxlength="50" list="cSeries" autocomplete="off" data-tp="c_s_p" required></label><datalist id="cSeries"></datalist>
+        <label class="c-ano"><span data-t="c_y"></span><input name="y" maxlength="4" inputmode="numeric" autocomplete="off"></label>
+        <fieldset><legend data-t="c_marca"></legend><label><input type="radio" name="m" value="t" checked><span data-t="tengo"></span></label><label><input type="radio" name="m" value="b"><span data-t="busco"></span></label><label><input type="radio" name="m" value=""><span data-t="c_nada"></span></label></fieldset>
+      </div>
+    </div>
+    <p class="c-error" id="cError" role="alert" hidden></p>
+    <p class="c-nota" data-t="c_nota"></p>
+    <div class="c-pie"><button type="submit" class="btn" data-t="c_guarda"></button><button type="button" class="enl" id="cCancela" data-t="c_cancela"></button><button type="button" class="enl" id="cBorra" data-t="c_borra"></button></div>
+  </form>
+</dialog>
+<dialog class="crear acceso" id="cuentaD" aria-labelledby="aH">
+  <form id="fCuenta" novalidate>
+    <h2 id="aH"></h2>
+    <p id="aP"></p>
+    <p class="a-info" id="aInfo" role="status" hidden></p>
+    <div class="c-datos">
+      <label data-en="entrar crear olvido"><span data-t="a_mail"></span><input name="mail" type="email" autocomplete="username" maxlength="200"></label>
+      <label data-en="entrar crear nueva"><span data-t="a_clave"></span><input name="clave" type="password" maxlength="72"></label>
+    </div>
+    <p class="a-ok" data-en="crear"><label><input type="checkbox" name="ok"> <span data-t="a_ok"></span></label> <button type="button" class="enl" data-priv data-t="priv_l"></button></p>
+    <p class="a-estado" id="aEstado" data-en="dentro" role="status"></p>
+    <p class="c-error" id="aError" role="alert" hidden></p>
+    <div class="c-pie"><button type="submit" class="btn" id="aVa" data-en="entrar crear olvido nueva"></button><button type="button" class="btn" id="aSal" data-en="dentro" data-t="a_salir"></button><button type="button" class="enl" id="aCierra" data-en="entrar crear olvido nueva dentro" data-t="a_cierra"></button></div>
+    <div class="c-pie a-mas"><button type="button" class="enl" data-ir="crear" data-en="entrar" data-t="a_a_crear"></button><button type="button" class="enl" data-ir="olvido" data-en="entrar" data-t="a_a_olvido"></button><button type="button" class="enl" data-ir="entrar" data-en="crear olvido" data-t="a_a_entrar"></button><button type="button" class="enl" data-ir="nueva" data-en="dentro" data-t="a_a_nueva"></button><button type="button" class="enl a-rojo" data-ir="borrar" data-en="dentro" data-t="a_a_borrar"></button><button type="button" class="btn a-si" id="aBorra" data-en="borrar" data-t="a_borra"></button><button type="button" class="enl" data-ir="dentro" data-en="borrar" data-t="c_cancela"></button></div>
+  </form>
+</dialog>
+<dialog class="crear" id="privD" aria-labelledby="pH"><h2 id="pH" data-t="priv_l"></h2><div class="priv" id="privC"></div><div class="c-pie"><button type="button" class="btn" id="pCierra" data-t="a_cierra"></button></div></dialog>
+<div class="aviso" id="aviso" role="status" popover="manual"></div>
+</body>
+</html>
