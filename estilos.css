@@ -89,6 +89,7 @@ h2{font:400 clamp(2.1rem,5.6vw,4.6rem)/1.02 var(--disp);text-wrap:balance;margin
 .barra select{max-width:15rem;padding:.6rem .7rem;border:0;border-radius:10px;background:#fff;color:var(--navy);font-weight:600}
 .lista .btn:hover{background:#fff;color:var(--navy)}
 .novedades{background:var(--turq)}.novc{font-weight:800;margin-top:.5rem}
+.novedades .anios{margin-top:1rem}.novedades .anios button{background:#fff;color:var(--navy)}.novedades .anios button[aria-pressed=true]{background:var(--navy);color:#fff}
 .novedades .btn{background:var(--navy);color:#fff}.novedades .btn:hover{background:#fff;color:var(--navy)}
 
 .quieto,.quieto body{overflow:hidden}

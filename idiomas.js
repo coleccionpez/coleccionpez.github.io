@@ -38,7 +38,7 @@
       guardar: "Guardar una copia", cargar: "Cargar una copia", cargada: "Copia cargada", malacopia: "Ese archivo no es una copia de esta página", nocabe: "El navegador no deja guardar los cambios",
       vacio_busco: "Todavía no buscas ninguno. Abre una serie y pulsa «Lo busco».", vacio_tengo: "Todavía no has marcado ninguno. Abre una serie y pulsa «Lo tengo».",
       mas: "Ver más ({n})", cab_busco: "PEZ que busco:", cab_tengo: "PEZ que tengo:",
-      nov_h: "Lo nuevo de 2025", nov_p: "Los {n} dispensadores que PEZ sacó ese año, según PEZ Pals. También puedes marcarlos; se cuentan aparte de la estantería.",
+      nov_h: "Lo nuevo de {y}", anios: "Elige el año", nov_p2026: "Los {n} PEZ que han salido este año en Europa y en Estados Unidos. Son las mismas fichas de la estantería: lo que marques aquí queda marcado allí.", nov_p2025: "Los {n} dispensadores que PEZ sacó ese año, según PEZ Pals. También puedes marcarlos; se cuentan aparte de la estantería.",
       nov_mas: "Ver los {n}", nov_c: "Tienes {a} de {b}",
       his_h: "Casi cien años de caramelos", his_p: "PEZ cumple un siglo en 2027.",
       h1927: "Eduard Haas III crea en Viena un caramelo de menta. El nombre sale de la palabra alemana <i>PfeffErminZ</i>: menta.",
@@ -49,7 +49,7 @@
       h2011: "Abre el centro de visitantes de PEZ en Orange, Connecticut.", h2027: "Cien años.",
       doce: "En cada dispensador caben <b>12 caramelos</b>, los mismos que en el primero.",
       pie1: "Página de aficionados, sin relación con PEZ. Los personajes y las fotos son de sus dueños.",
-      pie2: 'Años y PEZ clásicos: <a href="https://us.pez.com/">PEZ</a>. Novedades de 2025: <a href="https://pezpals.com/2025-2/">PEZ Pals</a>. Historia: <a href="https://us.pez.com/pages/history">PEZ</a> y <a href="https://en.wikipedia.org/wiki/Pez">Wikipedia</a>.',
+      pie2: 'Años y PEZ clásicos: <a href="https://us.pez.com/">PEZ</a>. Novedades: PEZ Pals, <a href="https://pezpals.com/2026-2/">2026</a> y <a href="https://pezpals.com/2025-2/">2025</a>. Historia: <a href="https://us.pez.com/pages/history">PEZ</a> y <a href="https://en.wikipedia.org/wiki/Pez">Wikipedia</a>.',
       mia: "Tu colección está cargada", nuevo25: "Novedades 2025"
     },
     en: {
@@ -88,7 +88,7 @@
       guardar: "Save a copy", cargar: "Load a copy", cargada: "Copy loaded", malacopia: "That file is not a copy from this page", nocabe: "The browser will not save your changes",
       vacio_busco: "You are not looking for any yet. Open a series and press “Want it”.", vacio_tengo: "You have not marked any yet. Open a series and press “Got it”.",
       mas: "Show more ({n})", cab_busco: "PEZ I want:", cab_tengo: "PEZ I have:",
-      nov_h: "New in 2025", nov_p: "The {n} dispensers PEZ released that year, according to PEZ Pals. You can mark these too; they are counted separately from the shelf.",
+      nov_h: "New in {y}", anios: "Choose the year", nov_p2026: "The {n} PEZ released this year in Europe and the United States. They are the same cards as on the shelf: whatever you mark here is marked there too.", nov_p2025: "The {n} dispensers PEZ released that year, according to PEZ Pals. You can mark these too; they are counted separately from the shelf.",
       nov_mas: "Show all {n}", nov_c: "You have {a} of {b}",
       his_h: "Almost a hundred years of candy", his_p: "PEZ turns one hundred in 2027.",
       h1927: "Eduard Haas III creates a peppermint candy in Vienna. The name comes from the German word <i>PfeffErminZ</i>: peppermint.",
@@ -99,7 +99,7 @@
       h2011: "The PEZ Visitor Center opens in Orange, Connecticut.", h2027: "One hundred years.",
       doce: "Each dispenser holds <b>12 candies</b>, the same as the first one.",
       pie1: "A fan page, not connected with PEZ. Characters and photos belong to their owners.",
-      pie2: 'Years and classic PEZ: <a href="https://us.pez.com/">PEZ</a>. 2025 releases: <a href="https://pezpals.com/2025-2/">PEZ Pals</a>. History: <a href="https://us.pez.com/pages/history">PEZ</a> and <a href="https://en.wikipedia.org/wiki/Pez">Wikipedia</a>.',
+      pie2: 'Years and classic PEZ: <a href="https://us.pez.com/">PEZ</a>. New releases: PEZ Pals, <a href="https://pezpals.com/2026-2/">2026</a> and <a href="https://pezpals.com/2025-2/">2025</a>. History: <a href="https://us.pez.com/pages/history">PEZ</a> and <a href="https://en.wikipedia.org/wiki/Pez">Wikipedia</a>.',
       mia: "Your collection is loaded", nuevo25: "New in 2025"
     }
   };

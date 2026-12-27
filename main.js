@@ -78,9 +78,9 @@
   function cierraAviso() { var a = $("#aviso"); a.classList.remove("ver"); try { a.hidePopover(); } catch (e) {} }
 
   /* ---------- fichas ---------- */
-  function ficha(d, conSerie) {
+  function ficha(d, conSerie, sinAnio) {
     var n = nD(d), e = M[d.id] || "";
-    var sub = [conSerie ? (d.s ? nS(d.s) : nG(d.g)) : "", d.s || conSerie ? d.y || t("sinano") : ""].filter(Boolean).join(" · ");
+    var sub = [conSerie ? (d.s ? nS(d.s) : nG(d.g)) : "", !sinAnio && (d.s || conSerie) ? d.y || t("sinano") : ""].filter(Boolean).join(" · ");
     return '<li class="ficha" data-id="' + d.id + '" data-e="' + e + '"><img loading="lazy" width="300" height="300" src="' + d.f + '" alt="' + esc(n) + '"><div class="dat"><b>' + esc(n) + "</b><span>" + esc(sub) + "</span>" + (d.mio ? '<button type="button" class="enl edita" data-edita="' + d.id + '" aria-label="' + esc(t("editar_a", { n: n })) + '">' + t("editar") + "</button>" : "") + '<div class="marca">' +
       ["t", "b"].map(function (x) { var k = x === "t" ? "tengo" : "busco"; return '<button type="button" data-m="' + x + '" aria-pressed="' + (e === x) + '" aria-label="' + esc(t(k + "_a", { n: n })) + '">' + t(k) + "</button>"; }).join("") + "</div></div></li>";
   }
@@ -100,7 +100,7 @@
     $("#verLista").hidden = $("#llevas").hidden = !hay;
     $("#llevas").innerHTML = "<b>" + t("tengo") + "</b> " + t("deN", { a: nt, b: TOTAL + U.length });
     $$("#balda [data-k]").forEach(function (b) { progreso(b, porK(b.dataset.k)); });
-    $("#novC").textContent = t("nov_c", { a: cuantos(nuevos, "t"), b: nuevos.length });
+    var nv = delAnio(); $("#novC").textContent = t("nov_c", { a: cuantos(nv, "t"), b: nv.length });
     var P = todos.concat(nuevos), p = $("#pestanas").children;
     p[0].textContent = t("t_busco") + " · " + cuantos(P, "b"); p[1].textContent = t("t_tengo") + " · " + cuantos(P, "t");
     if (abierta) { var a = cuantos(abierta.d, "t"); $("#serieN").textContent = t("deN", { a: a, b: abierta.d.length }); $("#serieBar").style.width = 100 * a / abierta.d.length + "%"; }
@@ -198,18 +198,25 @@
 
   /* ---------- novedades ---------- */
   /* primero las series que ya estan en el catalogo, por orden alfabetico, y despues el resto */
-  var todas25 = false;
-  function grupos25() {
-    var g = {}; nuevos.forEach(function (d) { (g[d.g] = g[d.g] || []).push(d); });
+  /* 2026 son las mismas fichas de la estanteria (una sola marca); 251 y 257 salieron en 2026 aunque se anunciaron en 2025 */
+  var anio = "2026", todasN = false, TAMBIEN26 = ["251", "257"];
+  function delAnio() {
+    if (anio === "2025") return nuevos;
+    return BASE.reduce(function (a, s) { return a.concat(s.d); }, []).filter(function (d) { return !d.mio && (d.y === "2026" || TAMBIEN26.indexOf(d.id) >= 0); });
+  }
+  function grupos() {
+    var g = {}; delAnio().forEach(function (d) { var k = d.s ? d.s.n : d.g; (g[k] = g[k] || []).push(d); });
     return Object.keys(g).map(function (k) { return { k: k, n: nG(k), s: delCat[k], d: g[k] }; }).sort(function (a, b) { return (a.s ? 0 : 1) - (b.s ? 0 : 1) || a.n.localeCompare(b.n, lang, { numeric: true }); });
   }
   function novedades() {
-    $("#novP").textContent = t("nov_p", { n: nuevos.length });
-    var n = 0, l = grupos25().filter(function (x) { var ve = todas25 || n < 24; n += x.d.length; return ve; });
+    var total = delAnio().length;
+    $("#novH").textContent = t("nov_h", { y: anio }); $("#novP").textContent = t("nov_p" + anio, { n: total });
+    $$("#anios button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.a === anio); });
+    var n = 0, l = grupos().filter(function (x) { var ve = todasN || n < 24; n += x.d.length; return ve; });
     $("#nuevos").innerHTML = l.map(function (x) {
-      return '<section class="g25" style="--n:' + x.d.length + '"><h3 class="h3">' + (x.s ? '<a href="#s-' + x.s.k + '">' + esc(x.n) + "</a>" : esc(x.n)) + '</h3><ul class="fichas">' + x.d.map(function (d) { return ficha(d); }).join("") + "</ul></section>";
+      return '<section class="g25" style="--n:' + x.d.length + '"><h3 class="h3">' + (x.s ? '<a href="#s-' + x.s.k + '">' + esc(x.n) + "</a>" : esc(x.n)) + '</h3><ul class="fichas">' + x.d.map(function (d) { return ficha(d, false, true); }).join("") + "</ul></section>";
     }).join("");
-    $("#masNov").hidden = todas25; $("#masNov").textContent = t("nov_mas", { n: nuevos.length });
+    $("#masNov").hidden = todasN; $("#masNov").textContent = t("nov_mas", { n: total });
   }
 
   /* ---------- crear una ficha ---------- */
@@ -289,7 +296,8 @@
   $("#pestanas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ver = b.dataset.v; tope = 48; $("#fSerie").value = ""; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); lista(); });
   $("#fSerie").addEventListener("change", function () { tope = 48; lista(); });
   $("#masLista").addEventListener("click", function () { tope += 96; lista(); });
-  $("#masNov").addEventListener("click", function () { todas25 = true; novedades(); });
+  $("#masNov").addEventListener("click", function () { todasN = true; novedades(); });
+  $("#anios").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.dataset.a === anio) return; anio = b.dataset.a; todasN = false; novedades(); cuentas(); });
   $("#copiar").addEventListener("click", copiar);
   FC.addEventListener("submit", guardaFicha); $("#cCancela").addEventListener("click", function () { cre.close(); });
   $("#cElige").addEventListener("click", function () { $("#cArchivo").click(); }); $("#cBorra").addEventListener("click", borraFicha);
@@ -312,7 +320,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261227j";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261227k";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
