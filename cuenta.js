@@ -97,7 +97,19 @@
   }
   function pinta(k) { estado = k; if (modo === "dentro") $("#aEstado").textContent = k ? t(k) : ""; }
 
-  A.cambio = function () { if (!user) return; clearTimeout(tm); tm = setTimeout(sinc, 1200); };
+  /* quien marca sin cuenta ve una sola vez la invitacion a registrarse; puede seguir marcando igual */
+  var IK = "pez-invitado", I = $("#invita"), tI;
+  function invita() {
+    try { if (localStorage.getItem(IK) || localStorage.getItem(SESION)) return; } catch (e) { return; }
+    clearTimeout(tI); tI = setTimeout(function () {
+      if (user || I.open || D.open || !Object.keys(A.datos().lista).length || $("#aviso.ver button")) return;
+      try { localStorage.setItem(IK, "1"); } catch (e) {}
+      I.showModal();
+    }, 500);
+  }
+  $("#iCrea").addEventListener("click", function () { I.close(); abre("crear"); cliente().catch(function () {}); });
+  $("#iNo").addEventListener("click", function () { I.close(); });
+  A.cambio = function () { if (!user) { invita(); return; } clearTimeout(tm); tm = setTimeout(sinc, 1200); };
   window.addEventListener("online", function () { sinc(true); });
   document.addEventListener("visibilitychange", function () { sinc(!document.hidden); });
   window.addEventListener("storage", function (e) { if (e.key === K) st = leeSt(); });

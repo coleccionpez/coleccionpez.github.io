@@ -185,3 +185,4 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 @media(max-width:760px){.perfil .a-x button{margin-top:-1.2rem}.perfil .p-cab{padding-top:3.7rem}.perfil .p-cab h2{padding-right:0}}
 /* en el movil solo sale el idioma al que se puede cambiar, para que quepa el menu entero */
 @media(max-width:480px){.lang button[aria-pressed=true]{display:none}.nav nav a{padding-inline:.38rem}}
+.invita h2{padding-right:0}.invita .c-pie{margin-top:1.4rem}
