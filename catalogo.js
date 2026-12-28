@@ -56,7 +56,7 @@ window.PEZ_CATALOGO = [
 ["Thomas y sus amigos","tele",[[772,"Thomas","2009"],[773,"Percy","2009"],[774,"James","2009"],[1641,"Toby","2011","Toby"]],772],
 ["El Rey León","disney",[[775,"Mufasa","2004"],[779,"Simba","2004"],[781,"Nala","2004"],[783,"Timón","2004"],[785,"Pumba","2004"],[776,"Simba","2012"],[777,"Simba","2021"],[778,"Mufasa","2024"],[780,"Simba","2024"],[782,"Timón","2024"],[784,"Pumba","2024"]],775],
 ["El Libro de la Selva","disney",[[786,"Mowgli (Sin Base)","1967"],[790,"Mowgli","1967"],[792,"Baloo","1967"],[794,"Rey Louie (Sin Base)","1967"],[796,"Rey Louie (Sin Base)","1967"],[798,"Rey Louie (Sin Base)","1967"],[787,"Mowgli","2003"],[791,"Baloo","2003"],[793,"Bagheera","2003"],[795,"Shere Khan","2003"],[797,"Kaa","2003"],[788,"Baloo (Promo cine)","2003"],[789,"Baloo","2009"]],787],
-["Bambi","disney",[[799,"Bambi (Sin Base)","1978"],[802,"Tambor (Sin Base)","1978"],[800,"Bambi","2009"],[801,"Bambi","2021"]],800],
+["Bambi","disney",[[799,"Bambi","1978"],[802,"Tambor","1978","Thumper"],[2214,"Tambor","1987 aprox.","Thumper"],[800,"Bambi","2009"],[801,"Bambi","2021"]],800],
 ["101 Dálmatas","disney",[[803,"Dálmata","1978"],[805,"Dálmata","1978"],[804,"Dálmata","2009"]],804],
 ["Los Aristogatos","disney",[[806,"Marie","2009"]],806],
 ["Dumbo","disney",[[807,"Dumbo","1977"],[808,"Dumbo","2021"],[1623,"Dumbo (Cabeza blanda)","1979","Soft Head Dumbo"]],808],
@@ -175,7 +175,7 @@ window.PEZ_2025 = [[0,"Sandía","Watermelon","Comida"],[1,"Mario","Mario","Super
 /* PORTADA: [id, ancho, alto] de img/portada */
 window.PEZ_PORTADA = [[0,161,279],[17,115,281],[41,151,277],[90,173,277],[102,205,237],[166,131,285],[191,131,285],[196,139,285],[199,159,285],[236,133,285],[260,135,285],[265,135,285],[275,107,285],[287,173,285],[304,165,285],[329,167,285],[350,125,285],[374,133,279],[386,145,281],[410,123,267],[433,113,285],[444,139,285],[460,145,285],[466,117,285],[477,131,267],[490,137,267],[512,137,277],[523,147,285],[536,133,285],[583,133,285],[661,131,285],[690,129,283],[758,143,277],[801,147,285],[846,139,277],[864,131,285],[965,133,285],[1222,143,271],[1256,127,283],[1261,153,285],[1266,123,279],[1293,355,757],[1310,233,400],[137,159,285],[51,113,285],[36,119,277],[39,153,279],[73,115,285]];
 /* DONDE SE VENDE cada dispensador (se repasa serie a serie; sin dato fiable, sin bandera: 803, 805, Animales clasicos): us = Estados Unidos, eu = Europa. Numero de foto: paises */
-window.PEZ_PAISES = {1001:"us eu",1004:"us eu",1007:"us eu",1010:"us eu",1013:"us eu",1735:"us eu",1002:"us",1003:"us",1005:"us",1006:"us",1008:"us",1009:"us",1011:"us",1012:"us",1014:"us",1015:"us",1043:"us eu",1046:"us eu",1049:"us eu",1052:"us eu",1044:"us",1047:"us",1050:"us",1053:"us",1045:"us",1048:"us",1051:"us",1054:"us",1296:"us eu",1300:"us eu",1304:"us eu",1299:"us eu",1306:"eu",1297:"us",1301:"us",1305:"us",1307:"us",1298:"us",1302:"us",1303:"us",1640:"us",2189:"us",2190:"us",
+window.PEZ_PAISES = {800:"us eu",801:"eu",1001:"us eu",1004:"us eu",1007:"us eu",1010:"us eu",1013:"us eu",1735:"us eu",1002:"us",1003:"us",1005:"us",1006:"us",1008:"us",1009:"us",1011:"us",1012:"us",1014:"us",1015:"us",1043:"us eu",1046:"us eu",1049:"us eu",1052:"us eu",1044:"us",1047:"us",1050:"us",1053:"us",1045:"us",1048:"us",1051:"us",1054:"us",1296:"us eu",1300:"us eu",1304:"us eu",1299:"us eu",1306:"eu",1297:"us",1301:"us",1305:"us",1307:"us",1298:"us",1302:"us",1303:"us",1640:"us",2189:"us",2190:"us",
   465:"us eu",468:"us eu",470:"us eu",472:"us eu",466:"eu",469:"eu",471:"eu",467:"eu",2183:"eu",2184:"eu",2185:"eu",2186:"eu",
   804:"us eu",877:"eu",878:"eu",879:"eu",
   1275:"us eu",1276:"us eu",1277:"us eu",
@@ -186,7 +186,7 @@ window.PEZ_PAISES = {1001:"us eu",1004:"us eu",1007:"us eu",1010:"us eu",1013:"u
 /* llevan impreso en el tallo el codigo redondo de PEZ Play (Angry Birds 2016 y 2019; los de 2026 son iguales, sin codigo) */
 window.PEZ_CODIGO = {466:1,469:1,471:1,467:1};
 /* sin base (sin pies en el tallo), en las series ya repasadas */
-window.PEZ_SINBASE = {803:1,805:1,1033:1,1036:1,1039:1};
+window.PEZ_SINBASE = {799:1,802:1,803:1,805:1,1033:1,1036:1,1039:1};
 for (var i = 1412; i <= 1433; i++) window.PEZ_SINBASE[i] = 1;
 /* fotos que se han cambiado conservando su numero: subir el numero cada vez que se cambie una */
 window.PEZ_FOTOS = {1735:2,2213:2,1043:3,1044:2,1045:2,1046:3,1047:3,1048:3,1049:3,1050:3,1051:3,1052:3,1053:3,1054:3,1467:2,1468:2,1469:2,1470:2,1471:2,1472:2,1473:2,2170:2};
