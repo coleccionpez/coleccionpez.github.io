@@ -108,10 +108,10 @@
   function abre(m) {
     modo = m; mal(); $("#aInfo").hidden = true; F.clave.value = ""; F.ok.checked = false;
     D.querySelectorAll("[data-en]").forEach(function (e) { e.hidden = e.dataset.en.split(" ").indexOf(m) < 0; });
-    $("#aH").textContent = t("a_h_" + m); $("#aP").textContent = m === "dentro" && user ? t("a_p_dentro", { m: user.email }) : t("a_p_" + m);
+    $("#aH").textContent = t("a_h_" + m); $("#aP").textContent = m === "dentro" && user ? t("a_p_dentro", { m: ((user.user_metadata || {}).usuario ? user.user_metadata.usuario + " (" + user.email + ")" : user.email) }) : t("a_p_" + m);
     $("#aVa").textContent = t("a_va_" + m); F.clave.autocomplete = m === "entrar" ? "current-password" : "new-password"; pinta(estado);
     if (!D.open) D.showModal();
-    var f = { entrar: F.mail, crear: F.mail, olvido: F.mail, nueva: F.clave }[m]; if (f) f.focus();
+    var f = { entrar: F.mail, crear: F.usuario, olvido: F.mail, nueva: F.clave }[m]; if (f) f.focus();
   }
   function info(k) { $("#aInfo").textContent = t(k); $("#aInfo").hidden = false; }
   var ERR = { invalid_credentials: "a_e_mala", user_already_exists: "a_e_existe", email_exists: "a_e_existe", weak_password: "a_e_corta", same_password: "a_e_misma", email_not_confirmed: "a_e_confirma", email_address_invalid: "a_e_mail", validation_failed: "a_e_mail", over_email_send_rate_limit: "a_e_espera", over_request_rate_limit: "a_e_espera" };
@@ -124,7 +124,8 @@
   var vuelve = function () { return /^http/.test(location.protocol) ? location.origin + location.pathname : undefined; };
 
   F.addEventListener("submit", function (e) {
-    e.preventDefault(); var m = F.mail.value.trim(), c = F.clave.value;
+    e.preventDefault(); var u = F.usuario.value.trim().replace(/\s+/g, " "), m = F.mail.value.trim(), c = F.clave.value;
+    if (modo === "crear" && (u.length < 2 || u.length > 30)) { mal("a_e_usuario"); F.usuario.focus(); return; }
     if (modo !== "nueva" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { mal("a_e_mail"); F.mail.focus(); return; }
     if (modo === "entrar" && !c) { mal("a_e_falta"); F.clave.focus(); return; }
     if ((modo === "crear" || modo === "nueva") && c.length < 8) { mal("a_e_corta"); F.clave.focus(); return; }
@@ -133,14 +134,14 @@
       await cliente();
       if (modo === "entrar") { comprueba(await db.auth.signInWithPassword({ email: m, password: c })); D.close(); A.aviso(t("a_dentro")); }
       else if (modo === "crear") {
-        var r = comprueba(await db.auth.signUp({ email: m, password: c, options: { emailRedirectTo: vuelve() } }));
+        var r = comprueba(await db.auth.signUp({ email: m, password: c, options: { emailRedirectTo: vuelve(), data: { usuario: u } } }));
         if (r.session) { D.close(); A.aviso(t("a_creada")); } else { abre("entrar"); info("a_mira"); }
       }
       else if (modo === "olvido") { comprueba(await db.auth.resetPasswordForEmail(m, { redirectTo: vuelve() })); abre("entrar"); info("a_mira2"); }
       else if (modo === "nueva") { comprueba(await db.auth.updateUser({ password: c })); D.close(); A.aviso(t("a_cambiada")); }
     });
   });
-  D.addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (b && !ocupado) abre(b.dataset.ir); });
+  D.addEventListener("click", function (e) { var b = e.target.closest("[data-ir]"); if (!b || ocupado) return; if (b.dataset.ir === "olvido" && !C.correos) { abre("entrar"); $("#aInfo").textContent = t("a_sincorreo", { c: C.contacto }); $("#aInfo").hidden = false; } else abre(b.dataset.ir); });
   $("#aCierra").addEventListener("click", function () { D.close(); });
   $("#aSal").addEventListener("click", function () {
     hace(async function () {
