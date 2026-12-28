@@ -252,10 +252,14 @@
   function crear(id, serieN) {
     var x = U.filter(function (u) { return u.id === id; })[0]; editando = x || null; leyendo++;
     $("#cH").textContent = t(x ? "c_editar" : "crear"); $("#cError").hidden = true; $("#cBorra").hidden = !x;
-    FC.reset(); FC.n.value = x ? x.n : ""; FC.s.value = x ? (busca(x.s) ? nS(busca(x.s)) : x.s) : serieN || ""; FC.y.value = x ? x.y : ""; FC.m.value = x ? M[x.id] || "" : "t"; fotoU = x ? x.f : "";
-    $("#cSeries").innerHTML = orden().map(function (s) { return '<option value="' + esc(nS(s)) + '">'; }).join("");
+    FC.reset(); FC.n.value = x ? x.n : ""; FC.s.value = ""; FC.y.value = x ? x.y : ""; FC.m.value = x ? M[x.id] || "" : "t"; fotoU = x ? x.f : "";
+    var ab = busca(x ? x.s : serieN || ""), op = function (s) { return '<option value="' + esc(s.k) + '">' + esc(nS(s)) + "</option>"; }, az = S.slice().sort(function (a, b) { return nS(a).localeCompare(nS(b), lang); });
+    var mias = az.filter(function (s) { return s.mio; }).map(op).join(""), cat = az.filter(function (s) { return !s.mio; }).map(op).join("");
+    FC.sk.innerHTML = '<option value="">' + t("c_s_p") + '</option><option value="+">' + t("c_s_n") + "</option>" + (mias ? '<optgroup label="' + t("c_s_mias") + '">' + mias + "</optgroup>" : "") + '<optgroup label="' + t("c_s_cat") + '">' + cat + "</optgroup>";
+    FC.sk.value = ab ? ab.k : ""; serieNueva();
     pintaFoto(); cre.showModal(); FC.n.focus();
   }
+  function serieNueva() { var si = FC.sk.value === "+"; $("#cNueva").hidden = !si; return si; }
   function errorC(k) { $("#cError").textContent = t(k); $("#cError").hidden = false; }
   /* la foto se encoge aqui mismo antes de guardarla */
   function achica(file) {
@@ -272,11 +276,11 @@
   function guardaU(l) { try { localStorage.setItem(KU, JSON.stringify(l)); U = l; monta(); return true; } catch (e) { return false; } }
   function guardaFicha(e) {
     e.preventDefault();
-    var n = FC.n.value.trim(), s = FC.s.value.trim(), y = FC.y.value.trim();
+    var n = FC.n.value.trim(), sn = FC.sk.value === "+", se = sn ? null : porK(FC.sk.value), s = sn ? FC.s.value.trim() : se ? se.n : "", y = FC.y.value.trim();
     if (!n) { errorC("c_falta_n"); FC.n.focus(); return; }
-    if (!slug(s)) { errorC("c_falta_s"); FC.s.focus(); return; }
+    if (!slug(s)) { errorC(sn ? "c_falta_sn" : "c_falta_s"); (sn ? FC.s : FC.sk).focus(); return; }
     if (y && !/^(19|20)\d\d$/.test(y)) { errorC("c_mal_y"); FC.y.focus(); return; }
-    var b = busca(s), x = { id: editando ? editando.id : "u" + Date.now().toString(36), n: n, s: b ? b.n : s, y: y, f: fotoU }, nueva = !editando;
+    var b = se || busca(s), x = { id: editando ? editando.id : "u" + Date.now().toString(36), n: n, s: b ? b.n : s, y: y, f: fotoU }, nueva = !editando;
     if (!guardaU(nueva ? U.concat(x) : U.map(function (u) { return u.id === x.id ? x : u; }))) { errorC("c_lleno"); return; }
     if (FC.m.value) M[x.id] = FC.m.value; else delete M[x.id];
     guarda(); cre.close(); traduce();
@@ -334,7 +338,7 @@
   });
   $("#anios").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.dataset.a === anio) return; anio = b.dataset.a; todasN = false; novedades(); cuentas(); });
   $("#copiar").addEventListener("click", copiar);
-  FC.addEventListener("submit", guardaFicha); $("#cCancela").addEventListener("click", function () { cre.close(); });
+  FC.addEventListener("submit", guardaFicha); FC.sk.addEventListener("change", function () { $("#cError").hidden = true; if (serieNueva()) FC.s.focus(); }); $("#cCancela").addEventListener("click", function () { cre.close(); });
   $("#cElige").addEventListener("click", function () { $("#cArchivo").click(); }); $("#cBorra").addEventListener("click", borraFicha);
   $("#cArchivo").addEventListener("change", function () { if (this.files[0]) achica(this.files[0]); this.value = ""; });
   $("#cQuita").addEventListener("click", function () { leyendo++; fotoU = ""; pintaFoto(); $("#cElige").focus(); });
@@ -355,7 +359,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228l";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228m";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

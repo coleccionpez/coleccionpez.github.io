@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="estilos.css?v=20261228l">
-<script defer src="catalogo.js?v=20261228l"></script>
-<script defer src="idiomas.js?v=20261228l"></script>
-<script defer src="colores.js?v=20261228l"></script>
-<script defer src="main.js?v=20261228l"></script>
-<script defer src="cuenta-config.js?v=20261228l"></script>
-<script defer src="encuadres.js?v=20261228l"></script>
-<script defer src="cuenta.js?v=20261228l"></script>
+<link rel="stylesheet" href="estilos.css?v=20261228m">
+<script defer src="catalogo.js?v=20261228m"></script>
+<script defer src="idiomas.js?v=20261228m"></script>
+<script defer src="colores.js?v=20261228m"></script>
+<script defer src="main.js?v=20261228m"></script>
+<script defer src="cuenta-config.js?v=20261228m"></script>
+<script defer src="encuadres.js?v=20261228m"></script>
+<script defer src="cuenta.js?v=20261228m"></script>
 </head>
 <body>
 <div class="nav">
@@ -96,7 +96,8 @@
       <div class="c-foto"><img id="cFoto" width="300" height="300" alt=""><button type="button" class="btn" id="cElige"></button><button type="button" class="enl" id="cQuita" data-t="c_quita"></button><input type="file" id="cArchivo" accept="image/*" hidden></div>
       <div class="c-datos">
         <label><span data-t="c_n"></span><input name="n" maxlength="60" autocomplete="off" required></label>
-        <label><span data-t="c_s"></span><input name="s" maxlength="50" list="cSeries" autocomplete="off" data-tp="c_s_p" required></label><datalist id="cSeries"></datalist>
+        <label><span data-t="c_s"></span><select name="sk" required></select></label>
+        <label id="cNueva" hidden><span data-t="c_sn"></span><input name="s" maxlength="50" autocomplete="off"></label>
         <label class="c-ano"><span data-t="c_y"></span><input name="y" maxlength="4" inputmode="numeric" autocomplete="off"></label>
         <fieldset><legend data-t="c_marca"></legend><label><input type="radio" name="m" value="t" checked><span data-t="tengo"></span></label><label><input type="radio" name="m" value="b"><span data-t="busco"></span></label><label><input type="radio" name="m" value=""><span data-t="c_nada"></span></label></fieldset>
       </div>

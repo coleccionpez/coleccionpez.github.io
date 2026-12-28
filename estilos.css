@@ -131,6 +131,7 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 .c-cuerpo{display:grid;grid-template-columns:210px 1fr;gap:1.2rem 2rem}
 .c-foto{display:grid;justify-items:center;align-content:start;gap:.5rem}.c-foto img{width:100%;height:auto;border:3px solid #dfe5f4;border-radius:18px}
 .c-datos{display:grid;gap:.9rem;align-content:start}.c-datos>label span{display:block;font-weight:800;margin-bottom:.25rem}
+.c-datos>label select{width:100%;padding:.65rem .85rem;border:3px solid var(--navy);border-radius:12px;background:#fff;color:inherit;font:inherit}.c-datos>label[hidden]{display:none}
 .c-datos>label input{width:100%;padding:.65rem .85rem;border:3px solid var(--navy);border-radius:12px;background:#fff}.c-ano input{max-width:8rem}
 .crear fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}.crear legend{font-weight:800;padding:0;margin-bottom:.35rem}
 .crear fieldset label{position:relative}.crear fieldset input{position:absolute;opacity:0;inset:0}.crear fieldset span{display:block;padding:.55rem .95rem;border-radius:10px;background:#e6ebf7;font-weight:600}
