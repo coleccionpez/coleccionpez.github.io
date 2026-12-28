@@ -207,13 +207,13 @@
   }
   function selector() {
     var v = $("#fSerie").value;
-    var con = LS.filter(function (s) { return cuantos(s.d, ver); });
-    $("#fSerie").innerHTML = '<option value="">' + t("todas") + "</option>" + con.map(function (s) { return '<option value="' + s.k + '">' + esc(nS(s)) + "</option>"; }).join("") + (cuantos(nuevos, ver) ? '<option value="2025">' + t("nuevo25") + "</option>" : "");
+    var con = LS.filter(function (s) { return s.k === v || cuantos(s.d, ver); });
+    $("#fSerie").innerHTML = '<option value="">' + t("todas") + "</option>" + con.map(function (s) { return '<option value="' + s.k + '">' + esc(nS(s)) + "</option>"; }).join("") + (v === "2025" || cuantos(nuevos, ver) ? '<option value="2025">' + t("nuevo25") + "</option>" : "");
     $("#fSerie").value = v; if ($("#fSerie").selectedIndex < 0) $("#fSerie").value = "";
   }
   function lista() {
     selector(); var l = misDatos();
-    $("#misFichas").innerHTML = l.slice(0, tope).map(function (d) { return ficha(d, true); }).join("") || '<li class="nada">' + t(ver === "b" ? "vacio_busco" : "vacio_tengo") + "</li>";
+    $("#misFichas").innerHTML = l.slice(0, tope).map(function (d) { return ficha(d, true); }).join("") || '<li class="nada">' + t((ver === "b" ? "vacio_busco" : "vacio_tengo") + ($("#fSerie").value ? "_s" : "")) + "</li>";
     $("#masLista").hidden = l.length <= tope; $("#masLista").textContent = t("mas", { n: l.length - tope });
     $("#copiar").hidden = !l.length;
   }
@@ -320,7 +320,7 @@
   $("#sFiltro").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; serie(); var n = $('#sFiltro [data-f="' + filtro + '"]'); if (n) n.focus(); });
   $("#todosT").addEventListener("click", function () { todos("t"); }); $("#todosB").addEventListener("click", function () { todos("b"); });
   $("#aviso").addEventListener("click", function (e) { if (e.target.closest("button") && deshacer) { deshacer(); cierraAviso(); } });
-  $("#pestanas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ver = b.dataset.v; tope = 48; $("#fSerie").value = ""; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); lista(); });
+  $("#pestanas").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; ver = b.dataset.v; tope = 48; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); lista(); });
   $("#fSerie").addEventListener("change", function () { tope = 48; lista(); });
   $("#masLista").addEventListener("click", function () { tope += 96; lista(); });
   $("#masNov").addEventListener("click", function () { todasN = true; novedades(); });
@@ -355,7 +355,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228k";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228l";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
