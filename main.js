@@ -312,7 +312,9 @@
     $$("[data-ta]").forEach(function (e) { e.setAttribute("aria-label", t(e.dataset.ta)); });
     $$("[data-tp]").forEach(function (e) { e.placeholder = t(e.dataset.tp); });
     $$("[data-l]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === lang); });
-    $("#lead").textContent = t("lead", { n: TOTAL });
+    /* en ingles la portada reserva el mismo hueco que en castellano, para que nada se mueva al cambiar de idioma */
+    $("#lead").innerHTML = "<span>" + t("lead", { n: TOTAL }) + "</span>";
+    $("h1").dataset.hueco = I.ui.es.h1.replace(/<[^>]+>/g, ""); $("#lead").dataset.hueco = I.ui.es.lead.replace("{n}", TOTAL.toLocaleString("es-ES", { useGrouping: true }));
     $$("#grupo a").forEach(function (a) { var n = nD(porId[a.dataset.id]); a.querySelector("span").textContent = n; a.setAttribute("aria-label", n); });
     chips(); balda(); lista(); novedades(); serie(); if (cre.open) pintaFoto(); if (APP.alTraducir) APP.alTraducir();
   }
@@ -371,7 +373,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228z";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229a";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

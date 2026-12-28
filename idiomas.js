@@ -76,7 +76,7 @@
       c_hecha: "Card for {n} saved", c_cambiada: "Card saved", c_borrada: "{n} deleted", editar: "Edit", editar_a: "Edit your card: {n}", sinano: "Year not confirmed",
       titulo: "How many PEZ do you have?",
       n_ini: "Home", n_est: "Catalogue", n_lista: "Shelf", n_nuevo: "New", n_hist: "History", nav: "Sections", idioma: "Language",
-      h1: "How many <em>PEZ</em> do you have?",
+      h1: "<span>How many <em>PEZ</em> do you have?</span>",
       lead: "{n} dispensers. Mark the ones you own, note the ones you want and keep count.",
       ir: "See the catalogue", verlista: "See my shelf",
       est_h: "Catalogue", est_p: "Pick a series to see all its dispensers and mark yours.",
