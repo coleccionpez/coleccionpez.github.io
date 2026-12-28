@@ -127,7 +127,7 @@ Los Robinsons=Meet the Robinsons;Pantera Rosa=Pink Panther;Barrio Sésamo=Sesame
 Princesa Sofía=Sofia the First;Vecinos Invasores=Over the Hedge;Gente Famosa=Famous People;Los Picapiedra=The Flintstones;La Brújula Dorada=The Golden Compass
 El Señor de los Anillos=The Lord of the Rings;El Mago de Oz=The Wizard of Oz;Edición Limitada=Limited Edition;La Casa de Papel=Money Heist;Juego de Tronos=Game of Thrones
 Comida=Food;Día de la Madre=Mother's Day;Día del Padre=Father's Day;Día de San Patricio=St. Patrick's Day;Osos Amorosos=Care Bears;Lilo y Stitch=Lilo & Stitch;Vaiana=Moana
-Pesadilla antes de Navidad=The Nightmare Before Christmas;Astérix=Asterix;Miraculous=Miraculous`);
+Pesadilla antes de Navidad=The Nightmare Before Christmas;Astérix y Obélix=Asterix and Obelix;Miraculous=Miraculous`);
 
   /* "Serie/Nombre" manda sobre "Nombre" */
   var nombres = tabla(`
