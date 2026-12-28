@@ -183,3 +183,5 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 .a-x button{flex:none;width:44px;height:44px;margin:-.35rem -.35rem 0 0;border:3px solid var(--navy);border-radius:50%;background:#fff;color:var(--navy);font:700 1.15rem/1 sans-serif;cursor:pointer}.a-x button:hover{background:var(--limon)}
 .acceso h2{padding-right:3rem}
 @media(max-width:760px){.perfil .a-x button{margin-top:-1.2rem}.perfil .p-cab{padding-top:3.7rem}.perfil .p-cab h2{padding-right:0}}
+/* en el movil solo sale el idioma al que se puede cambiar, para que quepa el menu entero */
+@media(max-width:480px){.lang button[aria-pressed=true]{display:none}.nav nav a{padding-inline:.38rem}}
