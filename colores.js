@@ -16,5 +16,5 @@ window.PEZ_COLORES = {
 "Playmobil":"#6cb8f0","Gabby's Dollhouse":"#f6a3e0","Mars Mission":"#a1331c","Naruto":"#ff8c2a","Minecraft":"#6fb644","Lilo y Stitch":"#6aa9ec","Vaiana":"#45c4c9","Squishmallows":"#c9b4f2","Pesadilla antes de Navidad":"#3a2358","Hot Wheels":"#ff7d1f",
 "Regulares sin cabeza":"#9ed8c6","Clásicos de los 50 y 60":"#f0a58c","PEZ Pals":"#8cc9f2","Animales clásicos":"#d8b06a","Circo y payasos":"#ff8077","Monstruos":"#8ab54a","Frutas locas y mascotas de sabor":"#ff9966","Azafatas PEZ":"#86c5ec","Silbatos musicales":"#f5d24a","Bubbleman, manos y dinosaurios":"#9be0a8",
 "Peluches PEZ":"#f2bfa0","PEZ gigantes":"#ffd400","Marcas y promociones":"#7ed3d8","Personajes de Disney clásicos":"#a7c4f5","Bluey":"#7ccdf0","Tarta de Fresa":"#ff8c96","UglyDolls":"#ff9478","Crayola":"#ffd93a","Presidentes de Estados Unidos":"#1f3a78","The Office":"#c5cdd6",
-"Convenciones y actos":"#f4b45e","Bodas":"#f5e3d7","KPop Demon Hunters":"#5b2a9d","Funko POP! + PEZ":"#a9dff0","Camiones y coches":"#f08a4b","Deportes":"#69bf6b","Parques Disney":"#c4b5f5","PEZ Arts":"#8fdcc9"
+"Convenciones y actos":"#f4b45e","Bodas":"#f5e3d7","Las guerreras K-pop":"#5b2a9d","Funko POP! + PEZ":"#a9dff0","Camiones y coches":"#f08a4b","Deportes":"#69bf6b","Parques Disney":"#c4b5f5","PEZ Arts":"#8fdcc9"
 };
