@@ -236,7 +236,9 @@
     if (!otro) return; var a = A.pez(String(otro.avatar || "")) || A.pez("228"), T = A.marcadas(otro.lista, "t"), B = A.marcadas(otro.lista, "b"), l = zv === "t" ? T : B, k = $("#zSerie").value;
     Z.style.setProperty("--serie", a.color.h); Z.classList.toggle("oscura", a.color.oscura); cara($("#zCara"), a.f); $("#zCara").hidden = false;
     $("#zH").textContent = otro.usuario ? t("cmp_de", { n: otro.usuario }) : t("cmp_de0");
-    $("#zTabs").innerHTML = [["t", "cmp_tiene", T], ["b", "cmp_busca", B]].map(function (x) { return "<button type=\"button\" data-v=\"" + x[0] + "\" aria-pressed=\"" + (x[0] === zv) + "\">" + t(x[1]) + " · " + x[2].length + "</button>"; }).join("");
+    var nq = T.length + B.length, pq = nq ? 100 * T.length / nq : 0, pt = pq && pq < 1 ? "<1" : B.length && pq > 99 ? 99 : Math.round(pq);
+    $("#zNum").innerHTML = nq ? "<dl class=\"p-num\"><div><dd>" + t("p_n", { n: T.length }) + "</dd><dt>" + t("cmp_tiene").toLowerCase() + "</dt></div><div><dd>" + t("p_n", { n: B.length }) + "</dd><dt>" + t("cmp_busca").toLowerCase() + "</dt></div>" + (B.length ? "<div><dd>" + esc(t("cmp_por", { p: pt })) + "</dd><dt>" + t("cmp_col") + "</dt></div>" : "") + "</dl>" + (B.length ? "<span class=\"pista\"><i style=\"width:" + pq + "%\"></i></span>" : "") : "";
+    $("#zTabs").innerHTML = [["t", "cmp_tiene", T], ["b", "cmp_busca", B]].map(function (x) { return "<button type=\"button\" data-v=\"" + x[0] + "\" aria-pressed=\"" + (x[0] === zv) + "\">" + t(x[1]) + "</button>"; }).join("");
     var ser = T.concat(B).map(function (d) { return d.s; }).filter(function (s, i, y) { return y.indexOf(s) === i; }).sort(function (x, y) { return x.localeCompare(y); });
     $("#zSerie").innerHTML = "<option value=\"\">" + t("todas") + "</option>" + ser.map(function (s) { return "<option>" + esc(s) + "</option>"; }).join(""); $("#zSerie").value = k; if ($("#zSerie").selectedIndex < 0) $("#zSerie").value = k = "";
     $("#zFiltros").hidden = false; if (k) l = l.filter(function (d) { return d.s === k; });
@@ -248,7 +250,7 @@
     $("#zH").textContent = t("cmp_abre"); Z.showModal();
     fetch(C.url + "/rest/v1/rpc/ver_estanteria", { method: "POST", headers: { apikey: C.clave, "Content-Type": "application/json" }, body: JSON.stringify({ c: cod }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (x) { if (!x) { $("#zH").textContent = t("cmp_roto"); return; } otro = x; otro.lista = x.lista || {}; pintaZ(); }, function () { $("#zH").textContent = t("cmp_red"); });
+      .then(function (x) { if (!x) { $("#zH").textContent = t("cmp_roto"); return; } otro = x; otro.lista = x.lista || {}; pintaZ(); Z.scrollTop = 0; }, function () { $("#zH").textContent = t("cmp_red"); });
   }
   $("#zTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { zv = b.dataset.v; ztope = 48; pintaZ(); } });
   $("#zSerie").addEventListener("change", function () { ztope = 48; pintaZ(); });

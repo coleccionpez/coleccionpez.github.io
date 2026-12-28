@@ -199,3 +199,5 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 .z-quien{display:flex;align-items:center;gap:clamp(.8rem,3vw,1.6rem)}.z-quien h2{margin:0;min-width:0}.z-quien .cara{flex:none}.ajena .s-acc select{max-width:15rem;padding:.6rem .7rem;border:0;border-radius:10px;background:#fff;color:var(--navy);font-weight:600}
 #zFichas{padding:1.6rem var(--pad) 2rem}#zMas{display:block;margin:0 auto 4rem}#zMas[hidden]{display:none}
 .z-quien .cara{width:clamp(4.5rem,14vw,8rem);height:clamp(4.5rem,14vw,8rem)}.z-quien .cara[hidden],#zFiltros[hidden]{display:none}
+#zNum{max-width:34rem}#zNum .p-num{margin-top:1.1rem}#zNum .pista{width:100%;height:16px;border-radius:8px;background:#fff;margin:.8rem 0 0}
+.ajena{overflow-anchor:none}
