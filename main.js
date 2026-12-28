@@ -206,11 +206,11 @@
 
   /* ---------- novedades ---------- */
   /* primero las series que ya estan en el catalogo, por orden alfabetico, y despues el resto */
-  /* 2026 son las mismas fichas de la estanteria (una sola marca); 251 y 257 salieron en 2026 aunque se anunciaron en 2025 */
-  var anio = "2026", todasN = false, TAMBIEN26 = ["251", "257"];
+  /* 2026 son las mismas fichas de la estanteria (una sola marca) */
+  var anio = "2026", todasN = false;
   function delAnio() {
     if (anio === "2025") return nuevos;
-    return BASE.reduce(function (a, s) { return a.concat(s.d); }, []).filter(function (d) { return !d.mio && (d.y === "2026" || TAMBIEN26.indexOf(d.id) >= 0); });
+    return BASE.reduce(function (a, s) { return a.concat(s.d); }, []).filter(function (d) { return !d.mio && d.y === "2026"; });
   }
   function grupos() {
     var g = {}; delAnio().forEach(function (d) { var k = d.s ? d.s.n : d.g; (g[k] = g[k] || []).push(d); });
@@ -328,7 +328,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228b";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228c";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
