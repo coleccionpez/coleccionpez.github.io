@@ -104,13 +104,14 @@
   /* ---------- fichas ---------- */
   /* banderitas de donde se vende, sobre la esquina de la foto */
   var conCodigo = function (id) { return !!(window.PEZ_CODIGO || {})[id]; };
+  var sinBase = function (id) { return !!(window.PEZ_SINBASE || {})[id]; };
   function banderas(id) {
-    var p = (window.PEZ_PAISES || {})[id], k = esc(t("codigo"));
-    return (conCodigo(id) ? '<img class="codigo" src="img/banderas/codigo.svg" width="40" height="40" alt="' + k + '" title="' + k + '">' : "") + (!p ? "" : '<span class="paises">' + p.split(" ").map(function (x) { var k = esc(t("pais_" + x)); return '<img src="img/banderas/' + x + '.svg" width="39" height="26" alt="' + k + '" title="' + k + '">'; }).join("") + "</span>");
+    var p = (window.PEZ_PAISES || {})[id], k = esc(t("codigo")), b = esc(t("sinbase"));
+    return (conCodigo(id) ? '<img class="codigo" src="img/banderas/codigo.svg" width="40" height="40" alt="' + k + '" title="' + k + '">' : "") + (sinBase(id) ? '<img class="codigo sinbase" src="img/banderas/sinbase.svg" width="32" height="32" alt="' + b + '" title="' + b + '">' : "") + (!p ? "" : '<span class="paises">' + p.split(" ").map(function (x) { var k = esc(t("pais_" + x)); return '<img src="img/banderas/' + x + '.svg" width="39" height="26" alt="' + k + '" title="' + k + '">'; }).join("") + "</span>");
   }
   function ficha(d, conSerie, sinAnio) {
     var n = nD(d), e = M[d.id] || "";
-    var sub = [conSerie ? (d.s ? nS(d.s) : nG(d.g)) : "", !sinAnio && (d.s || conSerie) ? d.y || t("sinano") : "", conCodigo(d.id) ? t("con_codigo") : ""].filter(Boolean).join(" · ");
+    var sub = [conSerie ? (d.s ? nS(d.s) : nG(d.g)) : "", !sinAnio && (d.s || conSerie) ? d.y || t("sinano") : "", conCodigo(d.id) ? t("con_codigo") : "", sinBase(d.id) ? t("con_sinbase") : ""].filter(Boolean).join(" · ");
     return '<li class="ficha" data-id="' + d.id + '" data-e="' + e + '"><div class="foto"><img loading="lazy" width="300" height="300" src="' + d.f + '" alt="' + esc(n) + '">' + banderas(d.id) + '</div><div class="dat"><b>' + esc(n) + "</b><span>" + esc(sub) + "</span>" + (d.mio ? '<button type="button" class="enl edita" data-edita="' + d.id + '" aria-label="' + esc(t("editar_a", { n: n })) + '">' + t("editar") + "</button>" : "") + '<div class="marca">' +
       ["t", "b"].map(function (x) { var k = x === "t" ? "tengo" : "busco"; return '<button type="button" data-m="' + x + '" aria-pressed="' + (e === x) + '" aria-label="' + esc(t(k + "_a", { n: n })) + '">' + t(k) + "</button>"; }).join("") + "</div></div></li>";
   }
@@ -379,7 +380,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229p";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229q";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
