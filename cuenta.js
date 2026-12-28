@@ -155,6 +155,9 @@
     var a = avatar(), c = A.cifras(), pc = 100 * c.cat / c.total, h; D.style.setProperty("--serie", a.color.h); D.classList.toggle("oscura", a.color.oscura);
     cara($("#pCara"), a.f); $("#pCara").setAttribute("aria-label", a.n);
     h = "<dl class=\"p-num\"><div><dd>" + t("p_n", { n: c.tengo }) + "</dd><dt>" + t("p_tengo") + "</dt></div><div><dd>" + t("p_n", { n: c.busco }) + "</dd><dt>" + t("p_busco") + "</dt></div><div><dd>" + t("p_n", { n: c.llenas }) + "</dd><dt>" + t(c.llenas === 1 ? "p_llena" : "p_llenas") + "</dt></div></dl>";
+    /* de lo que esta persona colecciona: los que tiene sobre los que tiene mas los que busca */
+    var q = c.tengo + c.busco, pq = q ? 100 * c.tengo / q : 0;
+    if (c.busco) h += "<div class=\"p-total\"><span class=\"pista\"><i style=\"width:" + pq + "%\"></i></span><p>" + t("p_pct_b", { p: pq && pq < 1 ? "<1" : pq > 99 ? 99 : Math.round(pq), a: c.tengo, n: q }).replace("<1", "&lt;1") + "</p></div>";
     h += "<div class=\"p-total\"><span class=\"pista\"><i style=\"width:" + pc + "%\"></i></span><p>" + t("p_pct", { p: pc && pc < 1 ? "<1" : Math.round(pc), n: c.total }).replace("<1", "&lt;1") + "</p></div>";
     if (!c.tengo) h += "<p class=\"a-info\">" + t("p_vacio") + "</p>";
     if (c.casi.length) h += "<section><h3>" + t("p_casi") + "</h3><ul class=\"p-casi\">" + c.casi.map(function (s) {
