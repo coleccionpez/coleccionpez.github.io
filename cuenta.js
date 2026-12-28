@@ -203,6 +203,60 @@
       if (e && (e.name === "AuthSessionMissingError" || e.code === "session_not_found")) await caducada(); else mal(ERR[e && e.code] || (e && (e.message === "red" || e.name === "AuthRetryableFetchError") ? "a_e_red" : "a_e_otro")); }
     ocupado = false; D.removeAttribute("aria-busy");
   }
+  /* ---------- compartir: un enlace publico, solo para mirar ---------- */
+  var codigo = "";
+  function enlace() { return location.origin + location.pathname + "?e=" + codigo; }
+  function pintaCmp() {
+    $("#cmpNo").hidden = !!codigo; $("#cmpSi").hidden = !codigo;
+    if (codigo) { $("#cmpUrl").value = enlace(); $("#cmpVer").href = enlace(); $("#cmpMandar").hidden = !navigator.share; }
+  }
+  function compartir() {
+    abre("compartir"); $("#cmpNo").hidden = $("#cmpSi").hidden = true;
+    return hace(async function () { var r = comprueba(await db.from("compartidas").select("codigo").eq("user_id", user.id).maybeSingle()); codigo = r ? r.codigo : ""; pintaCmp(); });
+  }
+  D.addEventListener("click", function (e) { if (e.target.closest("[data-comparte]") && !ocupado) compartir(); });
+  $("#compartir").addEventListener("click", async function () {
+    var s = null; try { s = localStorage.getItem(SESION); } catch (e) {}
+    if (!user && s) try { await cliente(); var x = await db.auth.getSession(); if (x.data.session) { user = x.data.session.user; A.sesion(true); boton(); sinc(true); } } catch (e) { A.aviso(t("a_e_red")); return; }
+    if (user) compartir(); else { abre("crear"); info("cmp_sin"); cliente().catch(function () {}); }
+  });
+  $("#cmpCrea").addEventListener("click", function () { hace(async function () {
+    if (!await sinc(false)) throw new Error("red");
+    codigo = comprueba(await db.from("compartidas").insert({ user_id: user.id }).select("codigo").single()).codigo; pintaCmp(); info("cmp_hecho");
+  }); });
+  $("#cmpCopia").addEventListener("click", function () {
+    var i = $("#cmpUrl"); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { info("cmp_copiado"); }, function () { i.focus(); i.select(); info("cmp_nocopia"); });
+  });
+  $("#cmpMandar").addEventListener("click", function () { navigator.share({ title: t("cmp_de", { n: meta().usuario || "PEZ" }), url: enlace() }).catch(function () {}); });
+  $("#cmpQuita").addEventListener("click", function () { hace(async function () { comprueba(await db.from("compartidas").delete().eq("user_id", user.id)); codigo = ""; pintaCmp(); info("cmp_quitado"); }); });
+
+  /* la estanteria de otra persona: se abre con ?e=codigo y no deja tocar nada */
+  var Z = $("#ajena"), otro = null, zv = "t", ztope = 48;
+  function pintaZ() {
+    if (!otro) return; var a = A.pez(String(otro.avatar || "")) || A.pez("228"), T = A.marcadas(otro.lista, "t"), B = A.marcadas(otro.lista, "b"), l = zv === "t" ? T : B, k = $("#zSerie").value;
+    Z.style.setProperty("--serie", a.color.h); Z.classList.toggle("oscura", a.color.oscura); cara($("#zCara"), a.f); $("#zCara").hidden = false;
+    $("#zH").textContent = otro.usuario ? t("cmp_de", { n: otro.usuario }) : t("cmp_de0");
+    $("#zTabs").innerHTML = [["t", "cmp_tiene", T], ["b", "cmp_busca", B]].map(function (x) { return "<button type=\"button\" data-v=\"" + x[0] + "\" aria-pressed=\"" + (x[0] === zv) + "\">" + t(x[1]) + " · " + x[2].length + "</button>"; }).join("");
+    var ser = T.concat(B).map(function (d) { return d.s; }).filter(function (s, i, y) { return y.indexOf(s) === i; }).sort(function (x, y) { return x.localeCompare(y); });
+    $("#zSerie").innerHTML = "<option value=\"\">" + t("todas") + "</option>" + ser.map(function (s) { return "<option>" + esc(s) + "</option>"; }).join(""); $("#zSerie").value = k; if ($("#zSerie").selectedIndex < 0) $("#zSerie").value = k = "";
+    $("#zFiltros").hidden = false; if (k) l = l.filter(function (d) { return d.s === k; });
+    $("#zFichas").innerHTML = l.slice(0, ztope).map(function (d) { return "<li class=\"ficha\"><img loading=\"lazy\" width=\"300\" height=\"300\" src=\"" + esc(d.f) + "\" alt=\"\"><div class=\"dat\"><b>" + esc(d.n) + "</b><span>" + esc(d.s + " · " + (d.y || t("sinano"))) + "</span></div></li>"; }).join("") || "<li class=\"nada\">" + t("cmp_vacio") + "</li>";
+    $("#zMas").hidden = l.length <= ztope; $("#zMas").textContent = t("mas", { n: l.length - ztope });
+  }
+  function abreZ(cod) {
+    var m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.appendChild(m);
+    $("#zH").textContent = t("cmp_abre"); Z.showModal();
+    fetch(C.url + "/rest/v1/rpc/ver_estanteria", { method: "POST", headers: { apikey: C.clave, "Content-Type": "application/json" }, body: JSON.stringify({ c: cod }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (x) { if (!x) { $("#zH").textContent = t("cmp_roto"); return; } otro = x; otro.lista = x.lista || {}; pintaZ(); }, function () { $("#zH").textContent = t("cmp_red"); });
+  }
+  $("#zTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { zv = b.dataset.v; ztope = 48; pintaZ(); } });
+  $("#zSerie").addEventListener("change", function () { ztope = 48; pintaZ(); });
+  $("#zMas").addEventListener("click", function () { ztope += 48; pintaZ(); });
+  $("#zCierra").addEventListener("click", function () { Z.close(); });
+  Z.addEventListener("close", function () { history.replaceState(null, "", location.pathname + location.hash); });
+  var ze = /[?&]e=([0-9a-f]{20})(?:&|$)/.exec(location.search); if (ze) abreZ(ze[1]);
+
   var vuelve = function () { return /^http/.test(location.protocol) ? location.origin + location.pathname : undefined; };
 
   F.addEventListener("submit", function (e) {
@@ -245,8 +299,8 @@
   $("#pCierra").addEventListener("click", function () { P.close(); });
   $("#aBoton").addEventListener("click", function () { abre(user ? "dentro" : "entrar"); cliente().catch(function () {}); });
 
-  A.alTraducir = function () { boton(); if (D.open) abre(modo); };
-  document.documentElement.classList.add("con-cuenta"); $("#aBoton").hidden = $("#aPriv").hidden = false;
+  A.alTraducir = function () { boton(); if (D.open) { abre(modo); if (modo === "compartir") pintaCmp(); } if (Z.open) pintaZ(); };
+  document.documentElement.classList.add("con-cuenta"); $("#aBoton").hidden = $("#aPriv").hidden = $("#compartir").hidden = false;
   A.sesion(false); boton();
   var hay; try { hay = localStorage.getItem(SESION); } catch (e) {}
   if (hay || /[#&?](access_token|error_code|code)=/.test(location.hash + location.search)) cliente().catch(function () {});

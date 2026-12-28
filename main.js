@@ -57,6 +57,10 @@
       l = k ? l.filter(function (d) { return norm(nD(d) + " " + (d.s ? nS(d.s) : nG(d.g))).indexOf(k) >= 0; }) : l.filter(function (d) { return M[d.id] === "t"; }).concat(l.filter(function (d) { return M[d.id] !== "t"; }));
       return l.slice(0, 60).map(function (d) { return APP.pez(d.id); });
     },
+    /* las fichas del catalogo marcadas en una lista ajena, por series */
+    marcadas: function (l, e) {
+      return orden().reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos).filter(function (d) { return !d.mio && l[d.id] === e; }).map(function (d) { return { n: nD(d), f: d.f, y: d.y, s: d.s ? nS(d.s) : nG(d.g) }; });
+    },
     cifras: function () {
       var todo = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos), mios = todo.filter(function (d) { return M[d.id] === "t"; });
       var ser = BASE.map(function (s) { var l = s.d.filter(function (d) { return !d.mio; }); return { k: s.k, n: nS(s), f: s.foto, a: cuantos(l, "t"), b: l.length, q: cuantos(l, "b") }; });
@@ -367,7 +371,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228v";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228w";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
