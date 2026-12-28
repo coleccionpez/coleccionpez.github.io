@@ -59,13 +59,14 @@
     },
     cifras: function () {
       var todo = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos), mios = todo.filter(function (d) { return M[d.id] === "t"; });
-      var ser = BASE.map(function (s) { var l = s.d.filter(function (d) { return !d.mio; }); return { k: s.k, n: nS(s), f: s.foto, a: cuantos(l, "t"), b: l.length }; });
+      var ser = BASE.map(function (s) { var l = s.d.filter(function (d) { return !d.mio; }); return { k: s.k, n: nS(s), f: s.foto, a: cuantos(l, "t"), b: l.length, q: cuantos(l, "b") }; });
       var dec = {}, conAno = mios.filter(function (d) { return parseInt(d.y, 10) > 1900; }).sort(function (a, b) { return parseInt(a.y, 10) - parseInt(b.y, 10); });
       conAno.forEach(function (d) { var x = Math.floor(parseInt(d.y, 10) / 10) * 10; dec[x] = (dec[x] || 0) + 1; });
       return {
         tengo: mios.length, busco: cuantos(todo, "b"), total: TOTAL, cat: ser.reduce(function (a, s) { return a + s.a; }, 0), series: ser.length,
         llenas: ser.filter(function (s) { return s.a === s.b; }).length,
-        casi: ser.filter(function (s) { return s.a && s.a < s.b; }).sort(function (x, y) { return (x.b - x.a) - (y.b - y.a) || y.b - x.b; }).slice(0, 3),
+        /* solo cuentan como que faltan los marcados con "Lo busco" */
+        casi: ser.filter(function (s) { return s.a && s.q; }).sort(function (x, y) { return x.q - y.q || y.a - x.a; }).slice(0, 3).map(function (s) { return { k: s.k, n: s.n, f: s.f, a: s.a, b: s.a + s.q }; }),
         mas: ser.slice().sort(function (x, y) { return y.a - x.a; })[0], viejo: conAno[0] ? { n: nD(conAno[0]), y: parseInt(conAno[0].y, 10) } : null,
         dec: Object.keys(dec).sort().map(function (x) { return [+x, dec[x]]; })
       };
@@ -366,7 +367,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228u";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228v";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
