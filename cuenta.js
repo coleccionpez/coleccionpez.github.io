@@ -218,7 +218,7 @@
   $("#compartir").addEventListener("click", async function () {
     var s = null; try { s = localStorage.getItem(SESION); } catch (e) {}
     if (!user && s) try { await cliente(); var x = await db.auth.getSession(); if (x.data.session) { user = x.data.session.user; A.sesion(true); boton(); sinc(true); } } catch (e) { A.aviso(t("a_e_red")); return; }
-    if (user) compartir(); else { abre("crear"); info("cmp_sin"); cliente().catch(function () {}); }
+    if (user) compartir(); else { abre(leeSt() ? "entrar" : "crear"); info(leeSt() ? "cmp_entra" : "cmp_sin"); cliente().catch(function () {}); }
   });
   $("#cmpCrea").addEventListener("click", function () { hace(async function () {
     if (!await sinc(false)) throw new Error("red");
