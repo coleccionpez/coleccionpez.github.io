@@ -59,6 +59,7 @@
       if (st) A.pon({ lista: {}, mios: [] }); /* lo que hay aqui es de otra cuenta */
       st = { uid: uid, rev: -1, lista: {}, mios: {}, resto: {} }; mirar = true;
     }
+    st.lista = A.canon(st.lista); st.resto = A.canon(st.resto);
     for (var i = 0; i < 6; i++) {
       if (mirar && st.rev > 0) {
         r = await db.from("listas").select("rev").eq("user_id", uid).maybeSingle(); if (r.error) throw r.error;
@@ -66,7 +67,7 @@
       }
       if (mirar) {
         r = await db.from("listas").select("lista,mios,rev").eq("user_id", uid).maybeSingle(); if (r.error) throw r.error;
-        var alli = r.data || { lista: {}, mios: [], rev: 0 }; alli.mios = A.limpiaMios(alli.mios); loc = A.datos();
+        var alli = r.data || { lista: {}, mios: [], rev: 0 }; alli.mios = A.limpiaMios(alli.mios); alli.lista = A.canon(alli.lista); loc = A.datos();
         var lista = junta(st.lista, conResto(loc.lista), alli.lista), mios = juntaMios(st.mios, loc.mios, alli.mios);
         if (!igual(lista, conResto(loc.lista)) || !igual(huellas(mios), huellas(loc.mios))) { if (!A.pon({ lista: lista, mios: mios })) throw { code: "lleno" }; }
         var ya = A.datos().lista, resto = {}; Object.keys(lista).forEach(function (k) { if (!ya[k]) resto[k] = lista[k]; });
