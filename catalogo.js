@@ -190,7 +190,7 @@ window.PEZ_SINBASE = {803:1,805:1,1033:1,1036:1,1039:1};
 for (var i = 1412; i <= 1433; i++) window.PEZ_SINBASE[i] = 1;
 /* fotos que se han cambiado conservando su numero: subir el numero cada vez que se cambie una */
 window.PEZ_FOTOS = {1467:2,1468:2,1469:2,1470:2,1471:2,1472:2,1473:2,2170:2};
-/* exclusivos (estrella): f = de feria, l = tirada limitada, s = solo en un set, c = solo por correo, w = solo por internet */
+/* exclusivos (un icono para cada motivo): f = de feria, l = tirada limitada, s = solo en un set, c = solo por correo, w = solo por internet */
 window.PEZ_EXCLUSIVOS = {2207:"f",2211:"f",2212:"l",1297:"s",1301:"s",1305:"s",1307:"s",2189:"s",2190:"s",1302:"w",1091:"c",1093:"c",1095:"c",2196:"c",2197:"c",2198:"c",2199:"c"};
 /* novedades de 2025 que ya tienen su ficha en una serie: es el mismo PEZ y se usa la ficha de la serie (n.º de novedad: n.º de ficha) */
 window.PEZ_IGUALES = {3:1289,27:640,28:648,29:652,30:644,31:34,32:31,33:27,35:494,38:157,39:172,40:167,41:162,42:6,43:1327,44:1328,45:1329,46:1314,47:1315,48:1316,56:1284,58:616,59:602,65:629,66:588,74:1298,75:1302,76:1306,78:77,79:1308,80:1309,81:1310,95:2211,96:2209,97:2208,98:2210,99:2212};
