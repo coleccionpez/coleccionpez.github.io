@@ -242,7 +242,7 @@
     var ser = T.concat(B).map(function (d) { return d.s; }).filter(function (s, i, y) { return y.indexOf(s) === i; }).sort(function (x, y) { return x.localeCompare(y); });
     $("#zSerie").innerHTML = "<option value=\"\">" + t("todas") + "</option>" + ser.map(function (s) { return "<option>" + esc(s) + "</option>"; }).join(""); $("#zSerie").value = k; if ($("#zSerie").selectedIndex < 0) $("#zSerie").value = k = "";
     $("#zFiltros").hidden = false; if (k) l = l.filter(function (d) { return d.s === k; });
-    $("#zFichas").innerHTML = l.slice(0, ztope).map(function (d) { return "<li class=\"ficha\"><img loading=\"lazy\" width=\"300\" height=\"300\" src=\"" + esc(d.f) + "\" alt=\"\"><div class=\"dat\"><b>" + esc(d.n) + "</b><span>" + esc(d.s + " · " + (d.y || t("sinano"))) + "</span></div></li>"; }).join("") || "<li class=\"nada\">" + t("cmp_vacio") + "</li>";
+    $("#zFichas").innerHTML = l.slice(0, ztope).map(function (d) { return "<li class=\"ficha\"><div class=\"foto\"><img loading=\"lazy\" width=\"300\" height=\"300\" src=\"" + esc(d.f) + "\" alt=\"\">" + d.b + "</div><div class=\"dat\"><b>" + esc(d.n) + "</b><span>" + esc(d.s + " · " + (d.y || t("sinano"))) + "</span></div></li>"; }).join("") || "<li class=\"nada\">" + t("cmp_vacio") + "</li>";
     $("#zMas").hidden = l.length <= ztope; $("#zMas").textContent = t("mas", { n: l.length - ztope });
   }
   function abreZ(cod) {

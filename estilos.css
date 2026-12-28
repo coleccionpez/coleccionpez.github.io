@@ -205,3 +205,4 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 #inicio{scroll-margin-top:6rem}
 html[lang=en] :is(h1,.lead){display:grid}html[lang=en] :is(h1,.lead)>span,html[lang=en] :is(h1,.lead)::before{grid-area:1/1;min-width:0}html[lang=en] :is(h1,.lead)::before{content:attr(data-hueco);visibility:hidden}html[lang=en] h1>span{font-size:.79em;line-height:1.19}
 @media(min-width:761px) and (max-width:1139px){.hero .acc{flex-direction:column;align-items:flex-start}}
+.foto{position:relative}.paises{position:absolute;right:.5rem;bottom:calc(.5rem + 3px);display:grid;gap:.3rem}.ficha .paises img{width:33px;height:22px;aspect-ratio:auto;border:0;border-radius:3px;box-shadow:0 0 0 1px #14194a40}
