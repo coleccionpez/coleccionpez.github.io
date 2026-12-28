@@ -189,7 +189,7 @@ window.PEZ_CODIGO = {466:1,469:1,471:1,467:1};
 window.PEZ_SINBASE = {799:1,802:1,803:1,805:1,1033:1,1036:1,1039:1};
 for (var i = 1412; i <= 1433; i++) window.PEZ_SINBASE[i] = 1;
 /* fotos que se han cambiado conservando su numero: subir el numero cada vez que se cambie una */
-window.PEZ_FOTOS = {1735:2,2213:2,1043:3,1044:2,1045:2,1046:3,1047:3,1048:3,1049:3,1050:3,1051:3,1052:3,1053:3,1054:3,1467:2,1468:2,1469:2,1470:2,1471:2,1472:2,1473:2,2170:2};
+window.PEZ_FOTOS = {802:9,1735:2,2213:2,1043:3,1044:2,1045:2,1046:3,1047:3,1048:3,1049:3,1050:3,1051:3,1052:3,1053:3,1054:3,1467:2,1468:2,1469:2,1470:2,1471:2,1472:2,1473:2,2170:2};
 /* exclusivos (un icono para cada motivo): f = de feria, l = tirada limitada, s = solo en un set, c = solo por correo, w = solo por internet */
 window.PEZ_EXCLUSIVOS = {1002:"tc",1005:"tc",1008:"tc",1011:"tc",1014:"tc",1003:"c",1006:"c",1009:"c",1012:"c",1015:"c",1735:"v",1044:"tc",1047:"tc",1050:"tc",1053:"tc",1045:"c",1048:"c",1051:"c",1054:"c",2213:"l",2200:"c",2207:"f",2211:"f",2212:"l",1297:"s",1301:"s",1305:"s",1307:"s",2189:"s",2190:"s",1302:"w",1091:"c",1093:"c",1095:"c",2196:"c",2197:"c",2198:"c",2199:"c"};
 /* novedades de 2025 que ya tienen su ficha en una serie: es el mismo PEZ y se usa la ficha de la serie (n.º de novedad: n.º de ficha) */
