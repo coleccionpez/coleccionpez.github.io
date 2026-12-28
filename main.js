@@ -14,6 +14,12 @@
     o.d = s[2].map(function (d) { return porId[d[0]] = { id: String(d[0]), n: d[1], y: d[2], en: d[3], s: o, f: "img/pez/" + cero(d[0], 4) + ".jpg" }; });
     return o;
   });
+  /* colores de un mismo PEZ (variantes.js): no salen sueltos en la serie, se eligen al abrir su ficha; se marcan con el id "v..." */
+  var VAR = {}, VL = [];
+  Object.keys(window.PEZ_VARIANTES || {}).forEach(function (k) {
+    var p = porId[k]; if (!p) return;
+    VAR[k] = window.PEZ_VARIANTES[k].map(function (v) { var x = { id: "v" + v[0], p: p, v: v[1], ve: v[2], y: p.y, s: p.s, f: "img/pez/v/" + v[0] + ".jpg" }; porId[x.id] = x; VL.push(x); return x; });
+  });
   window.PEZ_2025.forEach(function (d) { var x = { id: "n" + d[0], es: d[1], en: d[2], y: "2025", s: null, g: d[3], f: "img/2025/" + cero(d[0], 3) + ".jpg" }; porId[x.id] = x; nuevos.push(x); });
   var TOTAL = S.reduce(function (a, s) { return a + s.d.length; }, 0);
 
@@ -59,7 +65,7 @@
     },
     /* las fichas del catalogo marcadas en una lista ajena, por series */
     marcadas: function (l, e) {
-      return orden().reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos).filter(function (d) { return !d.mio && l[d.id] === e; }).map(function (d) { return { n: nD(d), b: banderas(d.id), f: d.f, y: d.y, s: d.s ? nS(d.s) : nG(d.g) }; });
+      return orden().reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos).filter(function (d) { return !d.mio && l[d.id] === e; }).concat(e === "b" ? VL.filter(function (d) { return l[d.id] === e; }) : []).map(function (d) { var c = e === "t" && VAR[d.id] ? VAR[d.id].filter(function (x) { return l[x.id] === "t"; }).map(cV) : []; return { n: nD(d) + (c.length ? " · " + c.join("; ") : ""), b: banderas(d.id), f: d.f, y: d.y, s: d.s ? nS(d.s) : nG(d.g) }; });
     },
     cifras: function () {
       var todo = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos), mios = todo.filter(function (d) { return M[d.id] === "t"; });
@@ -67,7 +73,7 @@
       var dec = {}, conAno = mios.filter(function (d) { return parseInt(d.y, 10) > 1900; }).sort(function (a, b) { return parseInt(a.y, 10) - parseInt(b.y, 10); });
       conAno.forEach(function (d) { var x = Math.floor(parseInt(d.y, 10) / 10) * 10; dec[x] = (dec[x] || 0) + 1; });
       return {
-        tengo: mios.length, busco: cuantos(todo, "b"), total: TOTAL, cat: ser.reduce(function (a, s) { return a + s.a; }, 0), series: ser.length,
+        tengo: mios.length, busco: cuantos(todo, "b") + cuantos(VL, "b"), total: TOTAL, cat: ser.reduce(function (a, s) { return a + s.a; }, 0), series: ser.length,
         llenas: ser.filter(function (s) { return s.a === s.b; }).length,
         /* solo cuentan como que faltan los marcados con "Lo busco" */
         casi: ser.filter(function (s) { return s.a && s.q; }).sort(function (x, y) { return x.q - y.q || y.a - x.a; }).slice(0, 3).map(function (s) { return { k: s.k, n: s.n, f: s.f, a: s.a, b: s.a + s.q }; }),
@@ -86,7 +92,8 @@
   if (lang !== "en") lang = "es";
   function t(k, v) { var x = I.ui[lang][k] || k; if (v) Object.keys(v).forEach(function (q) { x = x.replace("{" + q + "}", typeof v[q] === "number" ? v[q].toLocaleString(lang === "es" ? "es-ES" : "en-US", { useGrouping: true }) : v[q]); }); return x; }
   var nS = function (s) { return lang === "en" && s.en ? s.en : I.serie(s.n, lang); };
-  var nD = function (d) { return !d.s ? d[lang] : d.mio ? d.n : lang === "en" && d.en ? d.en : I.nombre(d.n, d.s.n, lang); };
+  var cV = function (d) { return lang === "en" ? d.ve : d.v; };
+  var nD = function (d) { return d.v ? (d.solo ? "" : nD(d.p) + " · ") + cV(d) : !d.s ? d[lang] : d.mio ? d.n : lang === "en" && d.en ? d.en : I.nombre(d.n, d.s.n, lang); };
   var delCat = {}; BASE.forEach(function (s) { delCat[s.n] = s; });
   var nG = function (g) { var x = g.split("|"); return delCat[g] ? nS(delCat[g]) : lang === "en" ? x[1] || x[0] : x[0]; };
   var orden = function () { return S.slice().sort(function (a, b) { return nS(a).localeCompare(nS(b), lang, { numeric: true }); }); };
@@ -117,21 +124,37 @@
     p.innerHTML = h.map(function (x) { return '<li><img src="img/banderas/' + x + '.svg" alt="" class="' + (x.length === 2 ? "ban" : "") + '">' + esc(t(x.length === 2 ? "pais_" + x : x)) + "</li>"; }).join("");
   }
   window.PEZ_LEYENDA = leyenda;
+  function txtCol(id) { var n = VAR[id].length, a = cuantos(VAR[id], "t"); return t("colores") + " · " + (a ? t("deN", { a: a, b: n }) : n); }
   function ficha(d, conSerie, sinAnio) {
     var n = nD(d), e = M[d.id] || "";
     var sub = [conSerie ? (d.s ? nS(d.s) : nG(d.g)) : "", !sinAnio && (d.s || conSerie) ? d.y || t("sinano") : "", conCodigo(d.id) ? t("con_codigo") : "", sinBase(d.id) ? t("con_sinbase") : ""].filter(Boolean).join(" · ");
-    return '<li class="ficha" data-id="' + d.id + '" data-e="' + e + '"><div class="foto"><img loading="lazy" width="300" height="300" src="' + d.f + '" alt="' + esc(n) + '">' + banderas(d.id) + '</div><div class="dat"><b>' + esc(n) + "</b><span>" + esc(sub) + "</span>" + (d.mio ? '<button type="button" class="enl edita" data-edita="' + d.id + '" aria-label="' + esc(t("editar_a", { n: n })) + '">' + t("editar") + "</button>" : "") + '<div class="marca">' +
+    return '<li class="ficha" data-id="' + d.id + '" data-e="' + e + '"><div class="foto"><img loading="lazy" width="300" height="300" src="' + d.f + '" alt="' + esc(n) + '">' + banderas(d.id) + '</div><div class="dat"><b>' + esc(n) + "</b><span>" + esc(sub) + "</span>" + (d.mio ? '<button type="button" class="enl edita" data-edita="' + d.id + '" aria-label="' + esc(t("editar_a", { n: n })) + '">' + t("editar") + "</button>" : "") + (VAR[d.id] ? '<button type="button" class="enl edita" data-col="' + d.id + '" aria-label="' + esc(t("colores_a", { n: n })) + '">' + txtCol(d.id) + "</button>" : "") + '<div class="marca">' +
       ["t", "b"].map(function (x) { var k = x === "t" ? "tengo" : "busco"; return '<button type="button" data-m="' + x + '" aria-pressed="' + (e === x) + '" aria-label="' + esc(t(k + "_a", { n: n })) + '">' + t(k) + "</button>"; }).join("") + "</div></div></li>";
   }
   function repinta(ids) {
     ids.forEach(function (id) {
       $$('.ficha[data-id="' + id + '"]').forEach(function (li) {
         li.dataset.e = M[id] || ""; li.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === M[id]); });
+        var c = li.querySelector("[data-col]"); if (c) c.textContent = txtCol(id);
       });
     });
     cuentas();
   }
-  function pon(id, e) { if (M[id] === e || !e) delete M[id]; else M[id] = e; guarda(); repinta([id]); }
+  function pon(id, e) {
+    var d = porId[id], antes = Object.assign({}, M), toca = [id];
+    if (M[id] === e || !e) delete M[id]; else M[id] = e;
+    /* quien tiene un color, tiene ese PEZ; y si quita el PEZ, se quitan sus colores */
+    if (d && d.v) { if (M[id] === "t") M[d.p.id] = "t"; toca.push(d.p.id); }
+    var fuera = VAR[id] && antes[id] === "t" && M[id] !== "t" ? VAR[id].filter(function (x) { return M[x.id] === "t"; }) : [];
+    fuera.forEach(function (x) { delete M[x.id]; toca.push(x.id); });
+    guarda(); repinta(toca);
+    if (fuera.length) aviso(t("col_fuera"), function () { toca.forEach(function (k) { if (antes[k]) M[k] = antes[k]; else delete M[k]; }); guarda(); repinta(toca); });
+  }
+
+  /* ---------- ventana para elegir los colores de un PEZ ---------- */
+  var dC = $("#colores"), colDe = "";
+  function pintaCol() { if (!VAR[colDe]) return; $("#colH").textContent = nD(porId[colDe]); $("#colFichas").innerHTML = VAR[colDe].map(function (x) { return ficha(Object.assign({}, x, { solo: true }), false, true); }).join(""); }
+  function colores(id) { colDe = id; pintaCol(); dC.showModal(); dC.scrollTop = 0; $("#colH").focus({ preventScroll: true }); }
 
   function cuentas() {
     var todos = S.reduce(function (a, s) { return a.concat(s.d); }, []), hay = Object.keys(M).length, P = todos.concat(nuevos), nt = cuantos(P, "t");
@@ -140,7 +163,7 @@
     $$("#balda [data-k]").forEach(function (b) { progreso(b, porK(b.dataset.k)); });
     var nv = delAnio(); $("#novC").textContent = t("nov_c", { a: cuantos(nv, "t"), b: nv.length });
     var p = $("#pestanas").children;
-    p[0].textContent = t("t_tengo") + " · " + nt; p[1].textContent = t("t_busco") + " · " + cuantos(P, "b");
+    p[0].textContent = t("t_tengo") + " · " + nt; p[1].textContent = t("t_busco") + " · " + (cuantos(P, "b") + cuantos(VL, "b"));
     if (abierta) { var a = cuantos(abierta.d, "t"); $("#serieN").textContent = t("deN", { a: a, b: abierta.d.length }); $("#serieBar").style.width = 100 * a / abierta.d.length + "%"; }
   }
   function progreso(b, s) {
@@ -230,11 +253,11 @@
   var ver = "t", tope = 48;
   function misDatos() {
     var k = $("#fSerie").value;
-    return LS.reduce(function (a, s) { return !k || k === s.k ? a.concat(s.d) : a; }, []).concat(!k || k === "2025" ? nuevos : []).filter(function (d) { return M[d.id] === ver; });
+    return LS.reduce(function (a, s) { return !k || k === s.k ? a.concat(s.d, ver === "b" ? VL.filter(function (x) { return x.s === s; }) : []) : a; }, []).concat(!k || k === "2025" ? nuevos : []).filter(function (d) { return M[d.id] === ver; });
   }
   function selector() {
     var v = $("#fSerie").value;
-    var con = LS.filter(function (s) { return s.k === v || cuantos(s.d, ver); });
+    var con = LS.filter(function (s) { return s.k === v || cuantos(s.d, ver) || ver === "b" && VL.some(function (x) { return x.s === s && M[x.id] === "b"; }); });
     $("#fSerie").innerHTML = '<option value="">' + t("todas") + "</option>" + con.map(function (s) { return '<option value="' + s.k + '">' + esc(nS(s)) + "</option>"; }).join("") + (v === "2025" || cuantos(nuevos, ver) ? '<option value="2025">' + t("nuevo25") + "</option>" : "");
     $("#fSerie").value = v; if ($("#fSerie").selectedIndex < 0) $("#fSerie").value = "";
   }
@@ -333,7 +356,7 @@
     $("#lead").innerHTML = "<span>" + t("lead", { n: TOTAL }) + "</span>";
     $("h1").dataset.hueco = I.ui.es.h1.replace(/<[^>]+>/g, ""); $("#lead").dataset.hueco = I.ui.es.lead.replace("{n}", TOTAL.toLocaleString("es-ES", { useGrouping: true }));
     $$("#grupo a").forEach(function (a) { var n = nD(porId[a.dataset.id]); a.querySelector("span").textContent = n; a.setAttribute("aria-label", n); });
-    chips(); balda(); lista(); novedades(); serie(); if (cre.open) pintaFoto(); if (APP.alTraducir) APP.alTraducir();
+    chips(); balda(); lista(); novedades(); serie(); if (dC.open) pintaCol(); if (cre.open) pintaFoto(); if (APP.alTraducir) APP.alTraducir();
   }
 
   seguro(portada);
@@ -344,9 +367,11 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-m]"); if (b) { pon(b.closest(".ficha").dataset.id, b.dataset.m); return; }
     b = e.target.closest("[data-edita]"); if (b) { crear(b.dataset.edita); return; }
+    b = e.target.closest("[data-col]"); if (b) { colores(b.dataset.col); return; }
     b = e.target.closest("[data-crea]"); if (b) { crear(null, abierta ? nS(abierta) : ""); return; }
     b = e.target.closest("[data-l]"); if (b) { lang = b.dataset.l; try { localStorage.setItem("pez-idioma", lang); } catch (x) {} traduce(); }
   });
+  $("#colX").addEventListener("click", function () { dC.close(); }); dC.addEventListener("click", function (e) { if (e.target === dC) dC.close(); });
   $("#q").addEventListener("input", balda);
   $("#chips").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); balda(); });
   window.addEventListener("hashchange", ruta);
@@ -390,7 +415,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229v";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229w";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

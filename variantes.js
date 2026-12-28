@@ -1,0 +1,28 @@
+/* colores de un mismo PEZ: id del PEZ -> [numero, color, colour]. Foto en img/pez/v/numero.jpg; se marca con el id "v"+numero */
+window.PEZ_VARIANTES = {
+1412:[[191,"Azul","Blue"],[195,"Marrón, riendas negras","Brown, black reins"],[199,"Marrón, riendas rojas","Brown, red reins"],[204,"Naranja, crin azul","Orange, blue mane"],[5910,"Naranja, crin azul oscuro","Orange, dark blue mane"],[6036,"Rosa, crin verde","Pink, green mane"],[206,"Morado","Purple"],[208,"Amarillo","Yellow"]],
+1413:[[1108,"Negro","Black"],[1109,"Naranja","Orange"],[1110,"Rojo","Red"]],
+1414:[[182,"Melena marrón","Brown mane"],[183,"Melena roja","Red mane"]],
+1415:[[168,"Azul","Blue"],[169,"Gris, pelo rojo","Gray, red hair"],[173,"Rosa, pelo marrón","Pink, brown hair"],[170,"Naranja","Orange"],[174,"Amarillo, pelo verde","Yellow, green hair"],[178,"Amarillo, pelo rojo","Yellow, red hair"]],
+1416:[[163,"Verde agua","Aqua"],[5344,"Gris","Gray"],[166,"Naranja","Orange"],[167,"Amarillo","Yellow"]],
+1417:[[155,"Verde agua","Aqua"],[158,"Naranja claro, gorro azul","Light orange, blue hat"],[159,"Naranja, gorro azul","Orange, blue hat"],[5913,"Naranja, gorro rojo","Orange, red hat"],[162,"Amarillo","Yellow"]],
+1419:[[849,"Blanco","White"],[848,"Rojo","Red"],[850,"Amarillo","Yellow"],[851,"Nuevo, orejas gruesas","Newer, thick ears"],[852,"Nuevo, orejas finas","Newer, thin ears"]],
+1420:[[462,"Negro","Black"],[463,"Verde, flor roja","Green, red flower"],[464,"Verde, flor blanca","Green, white flower"],[466,"Crema, flor azul","Off-white, blue flower"],[469,"Blanco, flor azul","White, blue flower"],[5909,"Amarillo, flor roja","Yellow, red flower"]],
+1421:[[809,"Azul, hocico rojo","Blue, red nose"],[810,"Azul, hocico amarillo","Blue, yellow nose"],[812,"Azul claro","Light blue"],[814,"Naranja","Orange"],[816,"Amarilla","Yellow"]],
+1422:[[817,"Azul","Blue"],[819,"Azul, cuernos amarillos","Blue, yellow horns"],[821,"Verde, hocico naranja","Green, orange nose"],[5897,"Verde, hocico rosa","Green, pink nose"],[824,"Naranja","Orange"]],
+1423:[[795,"Negro, bombín naranja","Black, orange hat"],[797,"Negro, bombín rojo","Black, red hat"],[8211,"Azul","Blue"],[801,"Rojo, bombín negro","Red, black hat"],[5516,"Rojo neón, bombín negro","Neon red, black hat"],[5517,"Rojo neón, bombín azul","Neon red, blue hat"]],
+1424:[[857,"Negro, pico rojo","Black, red beak"],[858,"Negro, pico amarillo","Black, yellow beak"],[861,"Azul oscuro, pico rojo","Dark blue, red beak"],[862,"Azul oscuro, pico amarillo","Dark blue, yellow beak"]],
+1426:[[5915,"Negra, pico rojo","Black, red beak"],[803,"Azul, pico amarillo","Blue, yellow beak"],[802,"Azul claro, pico rojo","Light blue, red beak"],[804,"Verde, pico melocotón","Green, peach beak"],[805,"Verde, pico rojo","Green, red beak"],[806,"Verde, pico amarillo","Green, yellow beak"],[808,"Amarilla, pico rojo","Yellow, red beak"]],
+1427:[[880,"Verde","Green"],[881,"Verde claro","Light green"],[883,"Naranja","Orange"]],
+1428:[[491,"Blanco","White"],[489,"Crema","Off-white"],[487,"Verde, cresta naranja","Green, orange comb"],[488,"Verde, cresta roja","Green, red comb"],[492,"Amarillo, cresta naranja","Yellow, orange comb"],[493,"Amarillo, cresta roja","Yellow, red comb"]],
+1429:[[832,"Azul, gorra amarilla","Blue, yellow cap"],[834,"Dorado, gorra azul","Golden, blue cap"],[844,"Amarillo, gorra azul","Yellow, blue cap"],[4786,"Amarillo, gorra negra","Yellow, black cap"],[838,"Naranja, gorra azul","Orange, blue cap"],[841,"Rojo, gorra azul","Red, blue cap"],[840,"Rojo, gorra negra","Red, black cap"]],
+1430:[[866,"Negro y verde","Black and green"],[869,"Negro y verde claro","Black and light green"],[870,"Negro y turquesa","Black and turquoise"],[873,"Azul y rojo","Blue and red"],[874,"Marrón","Brown"]],
+2192:[[1500,"Cara lavanda","Lavender face"],[1516,"Cara marrón claro","Tan face"],[1501,"Rojo (Novartis)","Red (Novartis)"]],
+2195:[[1497,"Amarillo","Yellow"],[1515,"Rosa","Pink"]],
+2196:[[1514,"Rojo","Red"],[1512,"Transparente","Clear"]],
+2197:[[1504,"Verde","Green"],[1503,"Transparente","Clear"]],
+2198:[[1508,"Azul","Blue"],[1509,"Transparente","Clear"]],
+2199:[[1507,"Amarillo","Yellow"],[4879,"Verde","Green"],[1506,"Transparente","Clear"],[5346,"Blanquecino","Cloudy"]],
+1033:[[2,"Pelo amarillo","Yellow hair"],[1,"Pelo marrón claro","Tan hair"]],
+1039:[[3,"Pelo blanco","White hair"],[5886,"Pelo marrón claro","Tan hair"]]
+};
