@@ -114,14 +114,13 @@
   function pon(id, e) { if (M[id] === e || !e) delete M[id]; else M[id] = e; guarda(); repinta([id]); }
 
   function cuentas() {
-    var todos = S.reduce(function (a, s) { return a.concat(s.d); }, []), nt = cuantos(todos, "t"), hay = Object.keys(M).length;
-    $("#numLista").hidden = !hay; $("#numLista").textContent = hay;
-    $("#verLista").hidden = $("#llevas").hidden = !hay;
-    $("#llevas").innerHTML = "<b>" + t("tengo") + "</b> " + t("deN", { a: nt, b: TOTAL + U.length });
+    var todos = S.reduce(function (a, s) { return a.concat(s.d); }, []), hay = Object.keys(M).length, P = todos.concat(nuevos), nt = cuantos(P, "t");
+    $("#numLista").hidden = !nt; $("#numLista").textContent = nt;
+    $("#verLista").hidden = !hay;
     $$("#balda [data-k]").forEach(function (b) { progreso(b, porK(b.dataset.k)); });
     var nv = delAnio(); $("#novC").textContent = t("nov_c", { a: cuantos(nv, "t"), b: nv.length });
-    var P = todos.concat(nuevos), p = $("#pestanas").children;
-    p[0].textContent = t("t_busco") + " · " + cuantos(P, "b"); p[1].textContent = t("t_tengo") + " · " + cuantos(P, "t");
+    var p = $("#pestanas").children;
+    p[0].textContent = t("t_tengo") + " · " + nt; p[1].textContent = t("t_busco") + " · " + cuantos(P, "b");
     if (abierta) { var a = cuantos(abierta.d, "t"); $("#serieN").textContent = t("deN", { a: a, b: abierta.d.length }); $("#serieBar").style.width = 100 * a / abierta.d.length + "%"; }
   }
   function progreso(b, s) {
@@ -201,7 +200,7 @@
   }
 
   /* ---------- mi lista ---------- */
-  var ver = "b", tope = 48;
+  var ver = "t", tope = 48;
   function misDatos() {
     var k = $("#fSerie").value;
     return LS.reduce(function (a, s) { return !k || k === s.k ? a.concat(s.d) : a; }, []).concat(!k || k === "2025" ? nuevos : []).filter(function (d) { return M[d.id] === ver; });
@@ -356,7 +355,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228i";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228j";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
