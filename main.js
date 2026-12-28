@@ -325,6 +325,14 @@
   $("#fSerie").addEventListener("change", function () { tope = 48; lista(); });
   $("#masLista").addEventListener("click", function () { tope += 96; lista(); });
   $("#masNov").addEventListener("click", function () { todasN = true; novedades(); });
+  /* enlaces del menu: van de golpe a su seccion y se recolocan si algo cambia de alto por el camino; "Lo nuevo" abre siempre 2026 */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#coleccion"],a[href="#lista"],a[href="#novedades"],a[href="#historia"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var h = document.documentElement, s = $(a.getAttribute("href"));
+    if (s.id === "novedades" && anio !== "2026") { anio = "2026"; todasN = false; novedades(); cuentas(); }
+    h.style.scrollBehavior = "auto";
+    [0, 80, 350].forEach(function (ms) { setTimeout(function () { s.scrollIntoView(); if (ms === 350) h.style.scrollBehavior = ""; }, ms); });
+  });
   $("#anios").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.dataset.a === anio) return; anio = b.dataset.a; todasN = false; novedades(); cuentas(); });
   $("#copiar").addEventListener("click", copiar);
   FC.addEventListener("submit", guardaFicha); $("#cCancela").addEventListener("click", function () { cre.close(); });
@@ -348,7 +356,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228f";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228g";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
