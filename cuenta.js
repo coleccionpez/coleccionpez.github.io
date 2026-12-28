@@ -181,13 +181,13 @@
   $("#pDatos").addEventListener("click", function (e) { if (e.target.closest("a")) D.close(); });
   function mal(k) { $("#aError").textContent = k ? t(k) : ""; $("#aError").hidden = !k; }
   function abre(m) {
-    modo = m; mal(); $("#aInfo").hidden = true; F.clave.value = ""; F.ok.checked = false;
+    modo = m; mal(); $("#aInfo").hidden = true; F.clave.value = ""; F.ok.checked = false; if (m === "nombre") F.usuario.value = meta().usuario || "";
     D.querySelectorAll("[data-en]").forEach(function (e) { e.hidden = e.dataset.en.split(" ").indexOf(m) < 0; });
     var yo = m === "dentro" && user; $("#aH").textContent = yo && meta().usuario || t("a_h_" + m); $("#aP").textContent = yo ? user.email : t("a_p_" + m);
     D.classList.toggle("perfil", !!yo); D.classList.toggle("eligiendo", m === "avatar"); if (yo) perfil(); if (m === "avatar") { $("#pQ").value = ""; rejilla(); }
     $("#aVa").textContent = t("a_va_" + m); F.clave.autocomplete = m === "entrar" ? "current-password" : "new-password"; pinta(estado);
     if (!D.open) D.showModal(); D.scrollTop = 0;
-    var f = { entrar: F.mail, crear: F.usuario, olvido: F.mail, nueva: F.clave }[m]; if (f) f.focus();
+    var f = { entrar: F.mail, crear: F.usuario, olvido: F.mail, nueva: F.clave, nombre: F.usuario }[m]; if (f) f.focus(); if (m === "nombre") f.select();
   }
   function info(k) { $("#aInfo").textContent = t(k); $("#aInfo").hidden = false; }
   /* la sesion se cerro desde otro sitio (al cambiar la contrasena, por ejemplo): se pide entrar otra vez y la lista no se toca */
@@ -203,9 +203,9 @@
   var vuelve = function () { return /^http/.test(location.protocol) ? location.origin + location.pathname : undefined; };
 
   F.addEventListener("submit", function (e) {
-    e.preventDefault(); if (["entrar", "crear", "olvido", "nueva"].indexOf(modo) < 0) return; var u = F.usuario.value.trim().replace(/\s+/g, " "), m = F.mail.value.trim(), c = F.clave.value;
-    if (modo === "crear" && (u.length < 2 || u.length > 30)) { mal("a_e_usuario"); F.usuario.focus(); return; }
-    if (modo !== "nueva" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { mal("a_e_mail"); F.mail.focus(); return; }
+    e.preventDefault(); if (["entrar", "crear", "olvido", "nueva", "nombre"].indexOf(modo) < 0) return; var u = F.usuario.value.trim().replace(/\s+/g, " "), m = F.mail.value.trim(), c = F.clave.value;
+    if ((modo === "crear" || modo === "nombre") && (u.length < 2 || u.length > 30)) { mal("a_e_usuario"); F.usuario.focus(); return; }
+    if (modo !== "nueva" && modo !== "nombre" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { mal("a_e_mail"); F.mail.focus(); return; }
     if (modo === "entrar" && !c) { mal("a_e_falta"); F.clave.focus(); return; }
     if ((modo === "crear" || modo === "nueva") && c.length < 8) { mal("a_e_corta"); F.clave.focus(); return; }
     if (modo === "crear" && !F.ok.checked) { mal("a_e_ok"); F.ok.focus(); return; }
@@ -217,6 +217,7 @@
         if (r.session) { D.close(); A.aviso(t("a_creada")); } else { abre("entrar"); info("a_mira"); }
       }
       else if (modo === "olvido") { comprueba(await db.auth.resetPasswordForEmail(m, { redirectTo: vuelve() })); abre("entrar"); info("a_mira2"); }
+      else if (modo === "nombre") { if (u !== meta().usuario) user = comprueba(await db.auth.updateUser({ data: { usuario: u } })).user; boton(); abre("dentro"); info("a_renombrada"); }
       else if (modo === "nueva") { comprueba(await db.auth.updateUser({ password: c })); D.close(); A.aviso(t("a_cambiada")); }
     });
   });
