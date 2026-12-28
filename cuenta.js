@@ -272,11 +272,11 @@
       await cliente();
       if (modo === "entrar") { comprueba(await db.auth.signInWithPassword({ email: m, password: c })); D.close(); A.aviso(t("a_dentro")); }
       else if (modo === "crear") {
-        var r = comprueba(await db.auth.signUp({ email: m, password: c, options: { emailRedirectTo: vuelve(), data: { usuario: u } } }));
+        var r = comprueba(await db.auth.signUp({ email: m, password: c, options: { emailRedirectTo: vuelve(), data: { usuario: u, display_name: u } } }));
         if (r.session) { D.close(); A.aviso(t("a_creada")); } else { abre("entrar"); info("a_mira"); }
       }
       else if (modo === "olvido") { comprueba(await db.auth.resetPasswordForEmail(m, { redirectTo: vuelve() })); abre("entrar"); info("a_mira2"); }
-      else if (modo === "nombre") { if (u !== meta().usuario) user = comprueba(await db.auth.updateUser({ data: { usuario: u } })).user; boton(); abre("dentro"); info("a_renombrada"); }
+      else if (modo === "nombre") { if (u !== meta().usuario) user = comprueba(await db.auth.updateUser({ data: { usuario: u, display_name: u } })).user; boton(); abre("dentro"); info("a_renombrada"); }
       else if (modo === "nueva") { comprueba(await db.auth.updateUser({ password: c })); D.close(); A.aviso(t("a_cambiada")); }
     });
   });
