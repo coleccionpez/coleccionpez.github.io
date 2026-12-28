@@ -9,9 +9,11 @@
 
   /* ---------- datos ---------- */
   var porId = {}, nuevos = [];
+  /* foto cambiada (PEZ_FOTOS en catalogo.js): direccion nueva, para que nadie siga viendo la antigua guardada en su navegador */
+  var fotoDe = function (id) { var v = (window.PEZ_FOTOS || {})[id]; return "img/pez/" + cero(id, 4) + ".jpg" + (v ? "?" + v : ""); };
   var S = window.PEZ_CATALOGO.map(function (s) {
-    var o = { n: s[0], c: s[1], k: slug(s[0]), foto: "img/pez/" + cero(s[3], 4) + ".jpg", en: s[4] };
-    o.d = s[2].map(function (d) { return porId[d[0]] = { id: String(d[0]), n: d[1], y: d[2], en: d[3], s: o, f: "img/pez/" + cero(d[0], 4) + ".jpg" }; });
+    var o = { n: s[0], c: s[1], k: slug(s[0]), foto: fotoDe(s[3]), en: s[4] };
+    o.d = s[2].map(function (d) { return porId[d[0]] = { id: String(d[0]), n: d[1], y: d[2], en: d[3], s: o, f: fotoDe(d[0]) }; });
     return o;
   });
   /* colores de un mismo PEZ (variantes.js): no salen sueltos en la serie, se eligen al abrir su ficha; se marcan con el id "v..." */
@@ -415,7 +417,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229x";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261229y";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

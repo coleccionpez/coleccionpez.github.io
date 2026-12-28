@@ -122,7 +122,7 @@
   function recorte(x, y, l) { var z = 1 - l; if (Math.abs(z) < .005) z = .005; return { backgroundSize: 100 / l + "%", backgroundPosition: 100 * (x - l / 2) / z + "% " + 100 * (y - l / 2) / z + "%" }; }
   function cara(el, f) {
     el.style.backgroundImage = "url(\"" + f + "\")"; el.dataset.f = f;
-    if (!caras[f] && ENC[f]) caras[f] = recorte(ENC[f][0] / 1000, ENC[f][1] / 1000, ENC[f][2] / 1000);
+    var e = ENC[f.split("?")[0]]; if (!caras[f] && e) caras[f] = recorte(e[0] / 1000, e[1] / 1000, e[2] / 1000);
     if (caras[f]) { Object.assign(el.style, caras[f]); return; }
     Object.assign(el.style, { backgroundSize: "contain", backgroundPosition: "50% 50%" });
     var im = new Image(); im.onload = function () {
