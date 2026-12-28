@@ -181,7 +181,7 @@ window.PEZ_PAISES = {1296:"us eu",1300:"us eu",1304:"us eu",1299:"us eu",1306:"e
   1275:"us eu",1276:"us eu",1277:"us eu",
   1090:"eu",1092:"eu",1094:"eu",1096:"eu",1091:"us",1093:"us",
   1033:"eu",1036:"eu",1039:"eu",1034:"eu",1037:"eu",1040:"eu",1042:"eu",1035:"eu",1038:"eu",1041:"eu",
-  224:"us eu",225:"us eu",226:"eu",227:"eu",2191:"eu"};
+  224:"us eu",225:"us eu",226:"eu",227:"eu"};
 /* llevan impreso en el tallo el codigo redondo de PEZ Play (Angry Birds 2016 y 2019; los de 2026 son iguales, sin codigo) */
 window.PEZ_CODIGO = {466:1,469:1,471:1,467:1};
 /* sin base (sin pies en el tallo), en las series ya repasadas */

@@ -208,3 +208,4 @@ html[lang=en] :is(h1,.lead){display:grid}html[lang=en] :is(h1,.lead)>span,html[l
 .foto{position:relative}.paises{position:absolute;right:.5rem;bottom:calc(.5rem + 3px);display:grid;gap:.3rem}.ficha .paises img{width:33px;height:22px;aspect-ratio:auto;border:0;border-radius:3px;box-shadow:0 0 0 1px #14194a40}
 .ficha .codigo{position:absolute;left:.5rem;bottom:calc(.5rem + 3px);width:40px;height:40px;border:0}
 .ficha .codigo.sinbase{width:32px;height:32px}
+.leyenda{list-style:none;margin:0 0 1.1rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.95rem;font-weight:600}.leyenda[hidden]{display:none}.leyenda li{display:flex;align-items:center;gap:.5rem}.leyenda img{width:28px;height:28px;flex:none}.leyenda img.ban{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px #14194a40}#serie>.leyenda{margin:0;padding:1.2rem var(--pad) 0}#serie>.leyenda+#serieFichas{padding-top:1.1rem}#serie>.leyenda[hidden]+#serieFichas{padding-top:1.6rem}
