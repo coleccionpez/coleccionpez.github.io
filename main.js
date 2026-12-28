@@ -138,7 +138,14 @@
         return '<a href="#s-' + x.d.s.k + '" data-id="' + x.d.id + '" style="--i:' + Math.abs(i - xs.length / 2) + ";--r:" + (x.w / x.h).toFixed(3) + '"' + (c === "atras" ? ' tabindex="-1" aria-hidden="true"' : "") + '><img src="img/portada/' + x.d.id + '.png" alt=""><span></span></a>';
       }).join("") + "</div>";
     };
-    $("#grupo").innerHTML = fila(l.slice(24, 48), "atras") + fila(l.slice(0, 24), "delante");
+    var g = $("#grupo"), tocado = false;
+    g.innerHTML = fila(l.slice(24, 48), "atras") + fila(l.slice(0, 24), "delante");
+    /* en el movil la fila avanza sola una vez, para que se note que se puede pasar con el dedo */
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (e) { g.addEventListener(e, function () { tocado = true; }, { passive: true }); });
+    setTimeout(function () {
+      if (tocado || g.scrollLeft || window.scrollY > 200 || g.scrollWidth <= g.clientWidth + 5 || matchMedia("(min-width:761px),(prefers-reduced-motion:reduce)").matches) return;
+      g.scrollTo({ left: g.clientWidth, behavior: "smooth" });
+    }, 2600);
   }
 
   /* ---------- estanteria ---------- */
@@ -359,7 +366,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228q";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228s";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
