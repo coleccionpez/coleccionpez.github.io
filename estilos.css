@@ -201,3 +201,5 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 .z-quien .cara{width:clamp(4.5rem,14vw,8rem);height:clamp(4.5rem,14vw,8rem)}.z-quien .cara[hidden],#zFiltros[hidden]{display:none}
 #zNum{max-width:34rem}#zNum .p-num{margin-top:1.1rem}#zNum .pista{width:100%;height:16px;border-radius:8px;background:#fff;margin:.8rem 0 0}
 .ajena{overflow-anchor:none}
+@media(max-width:920px){.nav .n-ini{display:none}}
+#inicio{scroll-margin-top:6rem}

@@ -342,7 +342,7 @@
   $("#masNov").addEventListener("click", function () { todasN = true; novedades(); });
   /* enlaces del menu: van de golpe a su seccion y se recolocan si algo cambia de alto por el camino; "Lo nuevo" abre siempre 2026 */
   document.addEventListener("click", function (e) {
-    var a = e.target.closest('a[href="#coleccion"],a[href="#lista"],a[href="#novedades"],a[href="#historia"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var a = e.target.closest('a[href="#inicio"],a[href="#coleccion"],a[href="#lista"],a[href="#novedades"],a[href="#historia"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var h = document.documentElement, s = $(a.getAttribute("href"));
     if (s.id === "novedades" && anio !== "2026") { anio = "2026"; todasN = false; novedades(); cuentas(); }
     h.style.scrollBehavior = "auto";
@@ -371,7 +371,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228y";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228z";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
