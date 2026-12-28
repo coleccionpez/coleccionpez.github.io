@@ -176,6 +176,7 @@ window.PEZ_PORTADA = [[0,161,279],[17,115,281],[41,151,277],[90,173,277],[102,20
 /* DONDE SE VENDE cada dispensador (se repasa serie a serie; sin dato fiable, sin bandera: 803 y 805): us = Estados Unidos, eu = Europa. Numero de foto: paises */
 window.PEZ_PAISES = {1296:"us eu",1300:"us eu",1304:"us eu",1299:"us eu",1306:"eu",1297:"us",1301:"us",1305:"us",1307:"us",1298:"us",1302:"us",1303:"us",1640:"us",2189:"us",2190:"us",
   465:"us eu",468:"us eu",470:"us eu",472:"us eu",466:"eu",469:"eu",471:"eu",467:"eu",2183:"eu",2184:"eu",2185:"eu",2186:"eu",
-  804:"us eu",877:"eu",878:"eu",879:"eu"};
+  804:"us eu",877:"eu",878:"eu",879:"eu",
+  1275:"us eu",1276:"us eu",1277:"us eu"};
 /* llevan impreso en el tallo el codigo redondo de PEZ Play (Angry Birds 2016 y 2019; los de 2026 son iguales, sin codigo) */
 window.PEZ_CODIGO = {466:1,469:1,471:1,467:1};
