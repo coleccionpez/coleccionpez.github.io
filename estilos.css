@@ -178,3 +178,7 @@ footer{padding:2rem var(--pad) 3rem;font-size:.92rem;display:grid;gap:.4rem}foot
 .p-rejilla .cara{width:68px;height:68px;box-shadow:0 0 0 3px #dfe5f4}.p-rejilla [aria-pressed=true] .cara{box-shadow:0 0 0 4px #157a37}
 .p-rejilla small{max-width:100%;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
 @media(max-width:760px){.con-cara{padding:.15rem}.con-cara .a-txt{display:none}.con-cara{border-radius:50%}}
+.a-x{position:sticky;top:.7rem;z-index:3;height:0;display:flex;justify-content:flex-end}
+.a-x button{flex:none;width:44px;height:44px;margin:-.35rem -.35rem 0 0;border:3px solid var(--navy);border-radius:50%;background:#fff;color:var(--navy);font:700 1.15rem/1 sans-serif;cursor:pointer}.a-x button:hover{background:var(--limon)}
+.acceso h2{padding-right:3rem}
+@media(max-width:760px){.perfil .a-x button{margin-top:-1.2rem}.perfil .p-cab{padding-top:3.7rem}.perfil .p-cab h2{padding-right:0}}

@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="estilos.css?v=20261228h">
-<script defer src="catalogo.js?v=20261228h"></script>
-<script defer src="idiomas.js?v=20261228h"></script>
-<script defer src="colores.js?v=20261228h"></script>
-<script defer src="main.js?v=20261228h"></script>
-<script defer src="cuenta-config.js?v=20261228h"></script>
-<script defer src="encuadres.js?v=20261228h"></script>
-<script defer src="cuenta.js?v=20261228h"></script>
+<link rel="stylesheet" href="estilos.css?v=20261228i">
+<script defer src="catalogo.js?v=20261228i"></script>
+<script defer src="idiomas.js?v=20261228i"></script>
+<script defer src="colores.js?v=20261228i"></script>
+<script defer src="main.js?v=20261228i"></script>
+<script defer src="cuenta-config.js?v=20261228i"></script>
+<script defer src="encuadres.js?v=20261228i"></script>
+<script defer src="cuenta.js?v=20261228i"></script>
 </head>
 <body>
 <div class="nav">
@@ -109,6 +109,7 @@
 </dialog>
 <dialog class="crear acceso" id="cuentaD" aria-labelledby="aH">
   <form id="fCuenta" novalidate>
+    <div class="a-x"><button type="button" id="aCierra" data-ta="a_cierra" aria-label="Cerrar">✕</button></div>
     <div class="p-cab"><span class="cara" id="pCara" data-en="dentro" role="img"></span><div><h2 id="aH"></h2><p id="aP"></p><button type="button" class="enl" data-ir="avatar" data-en="dentro" data-t="a_a_avatar"></button></div></div>
     <p class="a-info" id="aInfo" role="status" hidden></p>
     <div class="c-datos">
@@ -121,7 +122,7 @@
     <p class="a-ok" data-en="crear"><label><input type="checkbox" name="ok"> <span data-t="a_ok"></span></label> <button type="button" class="enl" data-priv data-t="priv_l"></button></p>
     <p class="a-estado" id="aEstado" data-en="dentro" role="status"></p>
     <p class="c-error" id="aError" role="alert" hidden></p>
-    <div class="c-pie"><button type="submit" class="btn" id="aVa" data-en="entrar crear olvido nueva"></button><button type="button" class="btn" id="aSal" data-en="dentro" data-t="a_salir"></button><button type="button" class="enl" id="aCierra" data-en="entrar crear olvido nueva dentro" data-t="a_cierra"></button></div>
+    <div class="c-pie"><button type="submit" class="btn" id="aVa" data-en="entrar crear olvido nueva"></button><button type="button" class="btn" id="aSal" data-en="dentro" data-t="a_salir"></button></div>
     <div class="c-pie a-mas"><button type="button" class="enl" data-ir="crear" data-en="entrar" data-t="a_a_crear"></button><button type="button" class="enl" data-ir="olvido" data-en="entrar" data-t="a_a_olvido"></button><button type="button" class="enl" data-ir="entrar" data-en="crear olvido" data-t="a_a_entrar"></button><button type="button" class="enl" data-ir="nueva" data-en="dentro" data-t="a_a_nueva"></button><button type="button" class="enl a-rojo" data-ir="borrar" data-en="dentro" data-t="a_a_borrar"></button><button type="button" class="btn a-si" id="aBorra" data-en="borrar" data-t="a_borra"></button><button type="button" class="enl" data-ir="dentro" data-en="borrar avatar" data-t="c_cancela"></button></div>
   </form>
 </dialog>
