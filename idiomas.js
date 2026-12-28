@@ -4,7 +4,10 @@
   var ui = {
     es: {
       lis_p_sin: "Todo lo que vas marcando se junta aquí. Se guarda en este navegador; con una cuenta lo ves en cualquier aparato.", lis_p_con: "Todo lo que vas marcando se junta aquí y se guarda en tu cuenta.", c_nota_con: "Se guarda en tu cuenta. Las demás personas no la ven.",
-      a_entrar: "Entrar", a_mia: "Mi cuenta", a_usuario: "Nombre de usuario", a_mail: "Correo", a_clave: "Contraseña", a_cierra: "Cerrar", a_salir: "Cerrar sesión",
+      a_entrar: "Entrar", a_mia: "Mi cuenta", a_caducada: "Tu sesión se ha cerrado, por ejemplo porque has cambiado la contraseña. Entra otra vez: tu lista sigue aquí.", a_a_avatar: "Cambiar avatar", a_h_avatar: "Elige tu avatar", a_p_avatar: "Primero salen los PEZ que tienes. Busca cualquier otro por nombre o serie.",
+      p_busca: "Buscar un PEZ", p_nada: "No hay ningún PEZ con ese nombre.", p_n: "{n}", p_tengo: "tienes", p_busco: "buscas", p_llena: "serie completa", p_llenas: "series completas", p_pct: "Tienes el {p} % de los {n} PEZ del catálogo", p_vacio: "Marca tu primer PEZ con «Lo tengo» y aquí verás tus cifras.",
+      p_casi: "Te falta poco", p_falta1: "Te falta 1 · {a} de {b}", p_faltan: "Te faltan {n} · {a} de {b}", p_dec: "Tus PEZ por década", p_anos: "Años {d}", p_viejo: "El más antiguo: {p}, de {y}", p_fav: "La serie con más: {p}, con {n}",
+      a_usuario: "Nombre de usuario", a_mail: "Correo", a_clave: "Contraseña", a_cierra: "Cerrar", a_salir: "Cerrar sesión",
       a_h_entrar: "Entra en tu cuenta", a_p_entrar: "Lo que ya hayas marcado en este navegador se suma a tu cuenta.", a_va_entrar: "Entrar",
       a_h_crear: "Crea tu cuenta", a_p_crear: "Para guardar tu colección y verla en cualquier aparato. Lo que ya has marcado se queda.", a_va_crear: "Crear la cuenta",
       a_h_olvido: "Recuperar la contraseña", a_p_olvido: "Escribe tu correo y te mandamos un enlace para poner otra.", a_va_olvido: "Mandar el enlace",
@@ -54,7 +57,10 @@
     },
     en: {
       lis_p_sin: "Everything you mark ends up here. It is saved in this browser; with an account you can see it on any device.", lis_p_con: "Everything you mark ends up here and is saved in your account.", c_nota_con: "It is saved in your account. Other people cannot see it.",
-      a_entrar: "Log in", a_mia: "My account", a_usuario: "Username", a_mail: "Email", a_clave: "Password", a_cierra: "Close", a_salir: "Log out",
+      a_entrar: "Log in", a_mia: "My account", a_caducada: "You have been logged out, for example because you changed your password. Log in again: your list is still here.", a_a_avatar: "Change avatar", a_h_avatar: "Pick your avatar", a_p_avatar: "The PEZ you own come first. Search for any other by name or series.",
+      p_busca: "Search for a PEZ", p_nada: "No PEZ goes by that name.", p_n: "{n}", p_tengo: "owned", p_busco: "wanted", p_llena: "full series", p_llenas: "full series", p_pct: "You own {p}% of the {n} PEZ in the catalogue", p_vacio: "Mark your first PEZ with “Got it” and your numbers will show up here.",
+      p_casi: "Almost there", p_falta1: "1 to go · {a} of {b}", p_faltan: "{n} to go · {a} of {b}", p_dec: "Your PEZ by decade", p_anos: "{D}s", p_viejo: "The oldest: {p}, from {y}", p_fav: "Your biggest series: {p}, with {n}",
+      a_usuario: "Username", a_mail: "Email", a_clave: "Password", a_cierra: "Close", a_salir: "Log out",
       a_h_entrar: "Log in", a_p_entrar: "Anything you have already marked in this browser is added to your account.", a_va_entrar: "Log in",
       a_h_crear: "Create your account", a_p_crear: "Save your collection and see it on any device. What you have already marked stays.", a_va_crear: "Create account",
       a_h_olvido: "Reset your password", a_p_olvido: "Type your email and we will send you a link to set a new one.", a_va_olvido: "Send the link",

@@ -51,6 +51,25 @@
   var modoC = "", APP = window.PEZ_APP = {
     cambio: null, alTraducir: null, limpiaMios: limpiaU, t: function (k, v) { return t(k, v); }, aviso: function (x) { aviso(x); },
     datos: function () { return { lista: Object.assign({}, M), mios: U }; },
+    pez: function (id) { var d = porId[id]; return d ? { id: d.id, n: nD(d), f: d.f, s: d.s ? nS(d.s) : nG(d.g), color: d.s ? colorDe(d.s) : { h: "#7ed3d8", oscura: false } } : null; },
+    elige: function (q) {
+      var k = norm(q || "").trim(), l = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos);
+      l = k ? l.filter(function (d) { return norm(nD(d) + " " + (d.s ? nS(d.s) : nG(d.g))).indexOf(k) >= 0; }) : l.filter(function (d) { return M[d.id] === "t"; }).concat(l.filter(function (d) { return M[d.id] !== "t"; }));
+      return l.slice(0, 60).map(function (d) { return APP.pez(d.id); });
+    },
+    cifras: function () {
+      var todo = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos), mios = todo.filter(function (d) { return M[d.id] === "t"; });
+      var ser = BASE.map(function (s) { var l = s.d.filter(function (d) { return !d.mio; }); return { k: s.k, n: nS(s), f: s.foto, a: cuantos(l, "t"), b: l.length }; });
+      var dec = {}, conAno = mios.filter(function (d) { return parseInt(d.y, 10) > 1900; }).sort(function (a, b) { return parseInt(a.y, 10) - parseInt(b.y, 10); });
+      conAno.forEach(function (d) { var x = Math.floor(parseInt(d.y, 10) / 10) * 10; dec[x] = (dec[x] || 0) + 1; });
+      return {
+        tengo: mios.length, busco: cuantos(todo, "b"), total: TOTAL, cat: ser.reduce(function (a, s) { return a + s.a; }, 0), series: ser.length,
+        llenas: ser.filter(function (s) { return s.a === s.b; }).length,
+        casi: ser.filter(function (s) { return s.a && s.a < s.b; }).sort(function (x, y) { return (x.b - x.a) - (y.b - y.a) || y.b - x.b; }).slice(0, 3),
+        mas: ser.slice().sort(function (x, y) { return y.a - x.a; })[0], viejo: conAno[0] ? { n: nD(conAno[0]), y: parseInt(conAno[0].y, 10) } : null,
+        dec: Object.keys(dec).sort().map(function (x) { return [+x, dec[x]]; })
+      };
+    },
     pon: function (o) { if (!guardaU(limpiaU(o.mios))) return false; M = limpio(o.lista); guarda(true); if (abierta && !porK(abierta.k)) cerrar(); traduce(); return true; },
     sesion: function (si) { var m = si ? "_con" : "_sin"; if (m !== modoC) { modoC = m; traduce(); } }
   };
@@ -143,12 +162,13 @@
   /* ---------- ventana de una serie ---------- */
   var abierta = null, filtro = "", dlg = $("#serie"), foco = null;
   /* cada serie lleva su color arriba; la letra pasa a blanca si el fondo es oscuro */
-  function pintaCab(s) {
+  function colorDe(s) {
     var C = window.PEZ_COLORES || {}, L = ["#ffb3cf", "#a9dcf5", "#a8dc7a", "#ffae52", "#cdb6f0", "#7ed3d8"], i = 0;
     s.k.split("").forEach(function (x) { i += x.charCodeAt(0); });
     var h = C[s.n] || L[i % L.length], v = [1, 3, 5].map(function (p) { var x = parseInt(h.substr(p, 2), 16) / 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
-    dlg.style.setProperty("--serie", h); dlg.classList.toggle("oscura", .2126 * v[0] + .7152 * v[1] + .0722 * v[2] < .2);
+    return { h: h, oscura: .2126 * v[0] + .7152 * v[1] + .0722 * v[2] < .2 };
   }
+  function pintaCab(s) { var c = colorDe(s); dlg.style.setProperty("--serie", c.h); dlg.classList.toggle("oscura", c.oscura); }
   function serie() {
     var s = abierta; if (!s) return;
     pintaCab(s);
@@ -328,7 +348,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228c";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261228f";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

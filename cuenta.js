@@ -30,7 +30,7 @@
     if (u && u.id !== antes) sinc(true);
     /* salida hecha en otra pestana: alli ya se guardo y se vacio todo */
     if (!u && antes && !leeSt()) { st = null; A.pon({ lista: {}, mios: [] }); }
-    if (D.open && modo !== "nueva") { if (u) abre("dentro"); else if (antes) abre("entrar"); }
+    if (D.open && modo !== "nueva") { if (u && ["entrar", "crear", "olvido"].indexOf(modo) >= 0) abre("dentro"); else if (!u && antes) abre("entrar"); }
   }
 
   /* ---------- sincronizar ----------
@@ -90,7 +90,7 @@
     clearTimeout(tm); if (!user || !db) return Promise.resolve(false);
     if (enCurso) { otra = otra || { mirar: false }; otra.mirar = otra.mirar || mirar; return enCurso.then(function (ok) { return otra ? sinc(mirar) : ok; }); }
     pinta("a_guardando");
-    enCurso = vuelta(mirar).then(function () { pinta("a_guardado"); return true; }, function (e) {
+    enCurso = vuelta(mirar).then(function () { pinta("a_guardado"); if (D.open && modo === "dentro") perfil(); return true; }, function (e) {
       console.warn(e); var lleno = e && (e.code === "23514" || e.code === "lleno"); pinta(lleno ? "a_llena" : "a_sinred"); if (lleno) A.aviso(t("a_llena")); return false;
     }).then(function (ok) { enCurso = null; if (otra) { var o = otra; otra = false; return sinc(o.mirar); } return ok; });
     return enCurso;
@@ -103,28 +103,93 @@
   window.addEventListener("storage", function (e) { if (e.key === K) st = leeSt(); });
 
   /* ---------- ventana ---------- */
-  function boton() { $("#aBoton").textContent = t(user ? "a_mia" : "a_entrar"); }
+  function meta() { return user && user.user_metadata || {}; }
+  function avatar() { return A.pez(String(meta().avatar || "")) || A.pez("228"); }
+  /* cara: busca donde esta el muneco en la foto y ensena la cabeza, no el dispensador entero */
+  var caras = {};
+  function cara(el, f) {
+    el.style.backgroundImage = "url(\"" + f + "\")"; el.dataset.f = f;
+    if (caras[f]) { Object.assign(el.style, caras[f]); return; }
+    Object.assign(el.style, { backgroundSize: "contain", backgroundPosition: "50% 50%" });
+    var im = new Image(); im.onload = function () {
+      try {
+        var n = 100, c = document.createElement("canvas"), g = c.getContext("2d"), x0 = n, y0 = n, x1 = 0, y1 = 0, iz = [], de = []; c.width = c.height = n;
+        g.fillStyle = "#fff"; g.fillRect(0, 0, n, n); g.drawImage(im, 0, 0, n, n); var p = g.getImageData(0, 0, n, n).data;
+        for (var i = 0; i < n * n; i++) if (Math.min(p[4 * i], p[4 * i + 1], p[4 * i + 2]) < 232) { var x = i % n, y = (i - x) / n; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); if (iz[y] === undefined) iz[y] = x; de[y] = x; }
+        if (x1 <= x0) return;
+        /* el tubo es la parte estrecha de abajo; la cabeza acaba donde se ensancha */
+        var w = x1 - x0 + 1, h = y1 - y0 + 1, an = function (y) { return iz[y] === undefined ? n : de[y] - iz[y] + 1; }, tubo = n, yt = y1, yy;
+        for (yy = y1; yy > y1 - h * .2; yy--) if (an(yy) < tubo) { tubo = an(yy); yt = yy; }
+        for (yy = yt; yy > y0 && an(yy) <= tubo * 1.3; yy--);
+        if (yy > y0 + h * .15 && tubo < w * .8) h = yy - y0 + 1; else if (h > w * 1.6) h = w;
+        x0 = n; x1 = 0; for (yy = y0; yy < y0 + h; yy++) if (iz[yy] !== undefined) { x0 = Math.min(x0, iz[yy]); x1 = Math.max(x1, de[yy]); } w = x1 - x0 + 1;
+        var l = Math.min(n - 1, Math.max(w, h) * 1.16), cx = x0 + w / 2 - l / 2, cy = y0 + h / 2 - l / 2;
+        caras[f] = { backgroundSize: 100 * n / l + "%", backgroundPosition: 100 * cx / (n - l) + "% " + 100 * cy / (n - l) + "%" };
+        if (el.dataset.f === f) Object.assign(el.style, caras[f]);
+      } catch (e) {}
+    }; im.src = f;
+  }
+  function boton() {
+    var b = $("#aBoton"); b.textContent = ""; b.classList.toggle("con-cara", !!user); b.setAttribute("aria-label", t(user ? "a_mia" : "a_entrar"));
+    if (user) { var s = document.createElement("span"); s.className = "cara"; cara(s, avatar().f); b.appendChild(s); }
+    var x = document.createElement("span"); x.className = "a-txt"; x.textContent = t(user ? "a_mia" : "a_entrar"); b.appendChild(x);
+  }
+
+  /* ---------- mi cuenta: avatar y cifras ---------- */
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  function perfil() {
+    var a = avatar(), c = A.cifras(), pc = 100 * c.cat / c.total, h; D.style.setProperty("--serie", a.color.h); D.classList.toggle("oscura", a.color.oscura);
+    cara($("#pCara"), a.f); $("#pCara").setAttribute("aria-label", a.n);
+    h = "<dl class=\"p-num\"><div><dd>" + t("p_n", { n: c.tengo }) + "</dd><dt>" + t("p_tengo") + "</dt></div><div><dd>" + t("p_n", { n: c.busco }) + "</dd><dt>" + t("p_busco") + "</dt></div><div><dd>" + t("p_n", { n: c.llenas }) + "</dd><dt>" + t(c.llenas === 1 ? "p_llena" : "p_llenas") + "</dt></div></dl>";
+    h += "<div class=\"p-total\"><span class=\"pista\"><i style=\"width:" + pc + "%\"></i></span><p>" + t("p_pct", { p: pc && pc < 1 ? "<1" : Math.round(pc), n: c.total }).replace("<1", "&lt;1") + "</p></div>";
+    if (!c.tengo) h += "<p class=\"a-info\">" + t("p_vacio") + "</p>";
+    if (c.casi.length) h += "<section><h3>" + t("p_casi") + "</h3><ul class=\"p-casi\">" + c.casi.map(function (s) {
+      return "<li><a href=\"#s-" + esc(s.k) + "\"><img src=\"" + esc(s.f) + "\" alt=\"\" width=\"64\" height=\"64\"><span><b>" + esc(s.n) + "</b><span class=\"pista\"><i style=\"width:" + 100 * s.a / s.b + "%\"></i></span><small>" + t(s.b - s.a === 1 ? "p_falta1" : "p_faltan", { n: s.b - s.a, a: s.a, b: s.b }) + "</small></span></a></li>";
+    }).join("") + "</ul></section>";
+    if (c.dec.length) { var mx = Math.max.apply(null, c.dec.map(function (x) { return x[1]; }));
+      h += "<section><h3>" + t("p_dec") + "</h3><ul class=\"p-dec\">" + c.dec.map(function (x) { return "<li><span>" + t("p_anos", { d: x[0] < 2000 ? String(x[0]).slice(2) : String(x[0]), D: String(x[0]) }) + "</span><i style=\"--v:" + x[1] / mx + "\"></i><b>" + x[1] + "</b></li>"; }).join("") + "</ul></section>"; }
+    if (c.viejo) h += "<ul class=\"p-mas\"><li>" + t("p_viejo", { p: "<b>" + esc(c.viejo.n) + "</b>", y: String(c.viejo.y) }) + "</li>" + (c.mas && c.mas.a ? "<li>" + t("p_fav", { p: "<b>" + esc(c.mas.n) + "</b>", n: c.mas.a }) + "</li>" : "") + "</ul>";
+    $("#pDatos").innerHTML = h;
+  }
+  function rejilla() {
+    var l = A.elige($("#pQ").value), g = $("#pRejilla"), yo = avatar().id; g.textContent = "";
+    l.forEach(function (d) {
+      var b = document.createElement("button"), s = document.createElement("span"), n = document.createElement("small"); b.type = "button"; b.dataset.av = d.id; b.title = d.n + " · " + d.s; b.setAttribute("aria-pressed", d.id === yo);
+      s.className = "cara"; cara(s, d.f); n.textContent = d.n; b.appendChild(s); b.appendChild(n); g.appendChild(b);
+    });
+    if (!l.length) g.textContent = t("p_nada");
+  }
+  $("#pQ").addEventListener("input", rejilla);
+  $("#pRejilla").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-av]"); if (!b) return;
+    hace(async function () { user = comprueba(await db.auth.updateUser({ data: { avatar: b.dataset.av } })).user; boton(); abre("dentro"); });
+  });
+  $("#pDatos").addEventListener("click", function (e) { if (e.target.closest("a")) D.close(); });
   function mal(k) { $("#aError").textContent = k ? t(k) : ""; $("#aError").hidden = !k; }
   function abre(m) {
     modo = m; mal(); $("#aInfo").hidden = true; F.clave.value = ""; F.ok.checked = false;
     D.querySelectorAll("[data-en]").forEach(function (e) { e.hidden = e.dataset.en.split(" ").indexOf(m) < 0; });
-    $("#aH").textContent = t("a_h_" + m); $("#aP").textContent = m === "dentro" && user ? t("a_p_dentro", { m: ((user.user_metadata || {}).usuario ? user.user_metadata.usuario + " (" + user.email + ")" : user.email) }) : t("a_p_" + m);
+    var yo = m === "dentro" && user; $("#aH").textContent = yo && meta().usuario || t("a_h_" + m); $("#aP").textContent = yo ? user.email : t("a_p_" + m);
+    D.classList.toggle("perfil", !!yo); D.classList.toggle("eligiendo", m === "avatar"); if (yo) perfil(); if (m === "avatar") { $("#pQ").value = ""; rejilla(); }
     $("#aVa").textContent = t("a_va_" + m); F.clave.autocomplete = m === "entrar" ? "current-password" : "new-password"; pinta(estado);
-    if (!D.open) D.showModal();
+    if (!D.open) D.showModal(); D.scrollTop = 0;
     var f = { entrar: F.mail, crear: F.usuario, olvido: F.mail, nueva: F.clave }[m]; if (f) f.focus();
   }
   function info(k) { $("#aInfo").textContent = t(k); $("#aInfo").hidden = false; }
+  /* la sesion se cerro desde otro sitio (al cambiar la contrasena, por ejemplo): se pide entrar otra vez y la lista no se toca */
+  async function caducada() { user = null; try { await db.auth.signOut({ scope: "local" }); } catch (e) {} A.sesion(false); boton(); abre("entrar"); info("a_caducada"); }
   var ERR = { invalid_credentials: "a_e_mala", user_already_exists: "a_e_existe", email_exists: "a_e_existe", weak_password: "a_e_corta", same_password: "a_e_misma", email_not_confirmed: "a_e_confirma", email_address_invalid: "a_e_mail", validation_failed: "a_e_mail", over_email_send_rate_limit: "a_e_espera", over_request_rate_limit: "a_e_espera" };
   function comprueba(r) { if (r.error) throw r.error; return r.data; }
   async function hace(f) {
     if (ocupado) return; ocupado = true; mal(); D.setAttribute("aria-busy", "true");
-    try { await f(); } catch (e) { console.warn(e); mal(ERR[e && e.code] || (e && (e.message === "red" || e.name === "AuthRetryableFetchError") ? "a_e_red" : "a_e_otro")); }
+    try { await f(); } catch (e) { console.warn(e);
+      if (e && (e.name === "AuthSessionMissingError" || e.code === "session_not_found")) await caducada(); else mal(ERR[e && e.code] || (e && (e.message === "red" || e.name === "AuthRetryableFetchError") ? "a_e_red" : "a_e_otro")); }
     ocupado = false; D.removeAttribute("aria-busy");
   }
   var vuelve = function () { return /^http/.test(location.protocol) ? location.origin + location.pathname : undefined; };
 
   F.addEventListener("submit", function (e) {
-    e.preventDefault(); var u = F.usuario.value.trim().replace(/\s+/g, " "), m = F.mail.value.trim(), c = F.clave.value;
+    e.preventDefault(); if (["entrar", "crear", "olvido", "nueva"].indexOf(modo) < 0) return; var u = F.usuario.value.trim().replace(/\s+/g, " "), m = F.mail.value.trim(), c = F.clave.value;
     if (modo === "crear" && (u.length < 2 || u.length > 30)) { mal("a_e_usuario"); F.usuario.focus(); return; }
     if (modo !== "nueva" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { mal("a_e_mail"); F.mail.focus(); return; }
     if (modo === "entrar" && !c) { mal("a_e_falta"); F.clave.focus(); return; }
