@@ -24,5 +24,9 @@ window.PEZ_VARIANTES = {
 2198:[[1508,"Azul","Blue"],[1509,"Transparente","Clear"]],
 2199:[[1507,"Amarillo","Yellow"],[4879,"Verde","Green"],[1506,"Transparente","Clear"],[5346,"Blanquecino","Cloudy"]],
 1033:[[2,"Pelo amarillo","Yellow hair"],[1,"Pelo marrón claro","Tan hair"]],
-1039:[[3,"Pelo blanco","White hair"],[5886,"Pelo marrón claro","Tan hair"]]
+1039:[[3,"Pelo blanco","White hair"],[5886,"Pelo marrón claro","Tan hair"]],
+1044:[[61,"Tallo azul (tienda)","Blue stem (store)"],[9061,"Tallo amarillo (correo)","Yellow stem (mail order)"]],
+1047:[[73,"Tallo rojo (tienda)","Red stem (store)"],[9073,"Tallo verde (correo)","Green stem (mail order)"]],
+1050:[[66,"Tallo amarillo (tienda)","Yellow stem (store)"],[9066,"Tallo rosa (correo)","Pink stem (mail order)"]],
+1053:[[75,"Tallo azul (tienda)","Blue stem (store)"],[9075,"Tallo celeste (correo)","Light blue stem (mail order)"]]
 };
