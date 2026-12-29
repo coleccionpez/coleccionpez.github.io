@@ -16,6 +16,14 @@
     o.d = s[2].map(function (d) { return porId[d[0]] = { id: String(d[0]), n: d[1], y: d[2], en: d[3], s: o, f: fotoDe(d[0]) }; });
     return o;
   });
+  /* un mismo PEZ en mas de una serie (PEZ_TAMBIEN en catalogo.js): es la misma ficha, con una sola marca, y en los totales cuenta una vez */
+  Object.keys(window.PEZ_TAMBIEN || {}).forEach(function (id) {
+    window.PEZ_TAMBIEN[id].forEach(function (x) {
+      var p = porId[id], s = S.filter(function (z) { return z.n === x[0]; })[0]; if (!p || !s || s.d.indexOf(p) >= 0) return;
+      var i = x[1] ? s.d.indexOf(porId[x[1]]) : -1; s.d.splice(i < 0 ? s.d.length : i + 1, 0, p);
+    });
+  });
+  var unico = function (l) { var v = {}; return l.filter(function (d) { return v[d.id] ? false : v[d.id] = true; }); };
   /* colores de un mismo PEZ (variantes.js): no salen sueltos en la serie, se eligen al abrir su ficha; se marcan con el id "v..." */
   var VAR = {}, VL = [];
   Object.keys(window.PEZ_VARIANTES || {}).forEach(function (k) {
@@ -29,7 +37,7 @@
   Object.keys(window.PEZ_JUNTOS || {}).forEach(function (k) { var c = porId[window.PEZ_JUNTOS[k]]; if (c) { IGUAL[k] = c.id; porId[k] = c; } });
   /* las marcas de una novedad repetida pasan a la ficha de su serie (si una dice "lo tengo", vale esa) */
   var canon = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var c = IGUAL[k] || k; if (r[c] !== "t") r[c] = o[k]; }); return r; };
-  var TOTAL = S.reduce(function (a, s) { return a + s.d.length; }, 0);
+  var TOTAL = unico(S.reduce(function (a, s) { return a.concat(s.d); }, [])).length;
 
   /* ---------- fichas que crea cada persona (id "u...", solo en su navegador) ---------- */
   var U = [], KU = "pez-mios", BASE = S.slice(), FOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
@@ -67,22 +75,22 @@
     datos: function () { return { lista: Object.assign({}, M), mios: U }; },
     pez: function (id) { var d = porId[id]; return d ? { id: d.id, n: nD(d), f: d.f, s: d.s ? nS(d.s) : nG(d.g), color: d.s ? colorDe(d.s) : { h: "#7ed3d8", oscura: false } } : null; },
     elige: function (q) {
-      var k = norm(q || "").trim(), l = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos);
+      var k = norm(q || "").trim(), l = unico(S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos));
       l = k ? l.filter(function (d) { return norm(nD(d) + " " + (d.s ? nS(d.s) : nG(d.g))).indexOf(k) >= 0; }) : l.filter(function (d) { return M[d.id] === "t"; }).concat(l.filter(function (d) { return M[d.id] !== "t"; }));
       return l.slice(0, 60).map(function (d) { return APP.pez(d.id); });
     },
     /* las fichas del catalogo marcadas en una lista ajena, por series */
     marcadas: function (l, e) {
       l = canon(l);
-      return orden().reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos).filter(function (d) { return !d.mio && l[d.id] === e; }).concat(e === "b" ? VL.filter(function (d) { return l[d.id] === e; }) : []).map(function (d) { var c = e === "t" && VAR[d.id] ? VAR[d.id].filter(function (x) { return l[x.id] === "t"; }).map(cV) : []; return { n: nD(d) + (c.length ? " · " + c.join("; ") : ""), b: banderas(d.id), f: d.f, y: d.y, s: d.s ? nS(d.s) : nG(d.g) }; });
+      return unico(orden().reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos)).filter(function (d) { return !d.mio && l[d.id] === e; }).concat(e === "b" ? VL.filter(function (d) { return l[d.id] === e; }) : []).map(function (d) { var c = e === "t" && VAR[d.id] ? VAR[d.id].filter(function (x) { return l[x.id] === "t"; }).map(cV) : []; return { n: nD(d) + (c.length ? " · " + c.join("; ") : ""), b: banderas(d.id), f: d.f, y: d.y, s: d.s ? nS(d.s) : nG(d.g) }; });
     },
     cifras: function () {
-      var todo = S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos), mios = todo.filter(function (d) { return M[d.id] === "t"; });
+      var todo = unico(S.reduce(function (a, s) { return a.concat(s.d); }, []).concat(nuevos)), mios = todo.filter(function (d) { return M[d.id] === "t"; });
       var ser = BASE.map(function (s) { var l = s.d.filter(function (d) { return !d.mio; }); return { k: s.k, n: nS(s), f: s.foto, a: cuantos(l, "t"), b: l.length, q: cuantos(l, "b") }; });
       var dec = {}, conAno = mios.filter(function (d) { return parseInt(d.y, 10) > 1900; }).sort(function (a, b) { return parseInt(a.y, 10) - parseInt(b.y, 10); });
       conAno.forEach(function (d) { var x = Math.floor(parseInt(d.y, 10) / 10) * 10; dec[x] = (dec[x] || 0) + 1; });
       return {
-        tengo: mios.length, busco: cuantos(todo, "b") + cuantos(VL, "b"), total: TOTAL, cat: ser.reduce(function (a, s) { return a + s.a; }, 0), series: ser.length,
+        tengo: mios.length, busco: cuantos(todo, "b") + cuantos(VL, "b"), total: TOTAL, cat: mios.filter(function (d) { return d.s && !d.mio; }).length, series: ser.length,
         llenas: ser.filter(function (s) { return s.a === s.b; }).length,
         /* solo cuentan como que faltan los marcados con "Lo busco" */
         casi: ser.filter(function (s) { return s.a && s.q; }).sort(function (x, y) { return x.q - y.q || y.a - x.a; }).slice(0, 3).map(function (s) { return { k: s.k, n: s.n, f: s.f, a: s.a, b: s.a + s.q }; }),
@@ -168,7 +176,7 @@
   function colores(id) { colDe = id; pintaCol(); dC.showModal(); dC.scrollTop = 0; $("#colH").focus({ preventScroll: true }); }
 
   function cuentas() {
-    var todos = S.reduce(function (a, s) { return a.concat(s.d); }, []), hay = Object.keys(M).length, P = todos.concat(nuevos), nt = cuantos(P, "t");
+    var todos = unico(S.reduce(function (a, s) { return a.concat(s.d); }, [])), hay = Object.keys(M).length, P = todos.concat(nuevos), nt = cuantos(P, "t");
     $("#numLista").hidden = !nt; $("#numLista").textContent = nt;
     $("#verLista").hidden = !hay;
     $$("#balda [data-k]").forEach(function (b) { progreso(b, porK(b.dataset.k)); });
@@ -208,7 +216,7 @@
     var q = norm($("#q").value.trim());
     LS = orden();
     var l = LS.filter(function (s) { return (cat === "todas" || s.c === cat) && (!q || norm(nS(s) + " " + s.n + " " + (s.en || "")).indexOf(q) > -1); });
-    var h = q.length < 2 ? [] : LS.reduce(function (a, s) { return cat === "todas" || s.c === cat ? a.concat(s.d) : a; }, []).filter(function (d) { return norm(nD(d) + " " + d.n + " " + (d.en || "")).indexOf(q) > -1; });
+    var h = q.length < 2 ? [] : unico(LS.reduce(function (a, s) { return cat === "todas" || s.c === cat ? a.concat(s.d) : a; }, [])).filter(function (d) { return norm(nD(d) + " " + d.n + " " + (d.en || "")).indexOf(q) > -1; });
     $("#cuenta").textContent = !l.length && !h.length ? t("sinserie") : t(l.length === 1 ? "serie1" : "serieN", { n: l.length }) + (h.length ? " · " + t(h.length === 1 ? "disp1" : "dispN", { n: h.length }) : "");
     $("#balda").innerHTML = l.map(function (s) {
       return '<li><a href="#s-' + s.k + '" data-k="' + s.k + '"><span class="fig"><img loading="lazy" width="300" height="300" src="' + s.foto + '" alt=""></span><span class="nom">' + esc(nS(s)) + '</span><span class="cu"></span><span class="pista"><i></i></span></a></li>';
@@ -264,7 +272,7 @@
   var ver = "t", tope = 48;
   function misDatos() {
     var k = $("#fSerie").value;
-    return LS.reduce(function (a, s) { return !k || k === s.k ? a.concat(s.d, ver === "b" ? VL.filter(function (x) { return x.s === s; }) : []) : a; }, []).concat(!k || k === "2025" ? nuevos : []).filter(function (d) { return M[d.id] === ver; });
+    return unico(LS.reduce(function (a, s) { return !k || k === s.k ? a.concat(s.d, ver === "b" ? VL.filter(function (x) { return x.s === s; }) : []) : a; }, []).concat(!k || k === "2025" ? nuevos : [])).filter(function (d) { return M[d.id] === ver; });
   }
   function selector() {
     var v = $("#fSerie").value;
@@ -291,7 +299,7 @@
   var anio = "2026", todasN = false;
   function delAnio() {
     if (anio === "2025") return de2025;
-    return BASE.reduce(function (a, s) { return a.concat(s.d); }, []).filter(function (d) { return !d.mio && d.y === "2026"; });
+    return unico(BASE.reduce(function (a, s) { return a.concat(s.d); }, [])).filter(function (d) { return !d.mio && d.y === "2026"; });
   }
   function grupos() {
     var g = {}; delAnio().forEach(function (d) { var k = d.s ? d.s.n : d.g; (g[k] = g[k] || []).push(d); });
@@ -426,7 +434,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270101a";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270101b";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
