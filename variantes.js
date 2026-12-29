@@ -53,8 +53,5 @@ window.PEZ_VARIANTES = {
 1002:[[64,"Tallo naranja (tienda)","Orange stem (store)"],[9064,"Tallo azul (correo)","Blue stem (mail order)"]],
 1008:[[71,"Tallo amarillo (tienda)","Yellow stem (store)"],[9071,"Tallo verde (correo)","Green stem (mail order)"]],
 1011:[[69,"Tallo rojo (tienda)","Red stem (store)"],[9069,"Tallo naranja (correo)","Orange stem (mail order)"]],
-1014:[[63,"Tallo negro (tienda)","Black stem (store)"],[9063,"Tallo amarillo (correo)","Yellow stem (mail order)"]],
-438:[[7727,"Tallo turquesa","Teal stem"],[7809,"Tallo azul transparente (EE. UU.)","Clear blue stem (USA)"]],
-440:[[7726,"Tallo amarillo","Yellow stem"],[7810,"Tallo amarillo transparente (EE. UU.)","Clear yellow stem (USA)"]],
-443:[[7722,"Tallo rojo","Red stem"],[7805,"Tallo azul transparente (EE. UU.)","Clear blue stem (USA)"]]
+1014:[[63,"Tallo negro (tienda)","Black stem (store)"],[9063,"Tallo amarillo (correo)","Yellow stem (mail order)"]]
 };
