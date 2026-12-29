@@ -204,6 +204,6 @@ window.PEZ_EXCLUSIVOS = {1258:"w",1653:"w",2425:"fl",2426:"fl",2420:"w",1658:"w"
 /* novedades de 2025 que ya tienen su ficha en una serie: es el mismo PEZ y se usa la ficha de la serie (n.º de novedad: n.º de ficha) */
 /* mismo PEZ que estaba repetido: su marca pasa al que queda */
 /* un mismo PEZ en dos series: n.º de ficha: [[otra serie, detras de que ficha va]]. Se marca en las dos a la vez y cuenta una vez */
-window.PEZ_TAMBIEN = {1258:[["Día de San Patricio",1251]]};
+window.PEZ_TAMBIEN = {1258:[["Día de San Patricio",1251]],2406:[["Día del Padre / Madre",1658]],2405:[["Día del Padre / Madre",2406]]};
 window.PEZ_JUNTOS = {1783:1258,v9656:1237,v9990:2412,v10227:2413,v9655:1242,v9988:2414,v9657:1244,v9989:2415,v9987:2403,v10588:2416,1991:2281,2031:2282,1781:996,1582:1580,1584:1580};
 window.PEZ_IGUALES = {0:2407,14:1241,15:2405,16:2406,12:1772,13:1773,3:1289,27:640,28:648,29:652,30:644,31:34,32:31,33:27,35:494,38:157,39:172,40:167,41:162,42:6,43:1327,44:1328,45:1329,46:1314,47:1315,48:1316,56:1284,58:616,59:602,65:629,66:588,74:1298,75:1302,76:1306,78:77,79:1308,80:1309,81:1310,95:2211,96:2209,97:2208,98:2210,99:2212};
