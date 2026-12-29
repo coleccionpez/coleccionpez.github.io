@@ -48,7 +48,7 @@
       if (!s) S.push(s = { n: x.s, c: "mios", k: slug(x.s), foto: f, d: [], mio: true });
       s.d.push(porId[x.id] = { id: x.id, n: x.n, en: x.n, y: x.y, s: s, f: f, mio: true });
     });
-    S.forEach(function (s) { s.d = s.d.map(function (d, i) { return { d: d, i: i, y: parseInt(d.y, 10) || 0 }; }).sort(function (a, b) { return a.y - b.y || a.i - b.i; }).map(function (x) { return x.d; }); });
+    S.forEach(function (s) { s.d = s.d.map(function (d, i) { return { d: d, i: i, y: parseInt(d.y, 10) || 9999 }; }).sort(function (a, b) { return a.y - b.y || a.i - b.i; }).map(function (x) { return x.d; }); });
     if (abierta) abierta = porK(abierta.k) || abierta;
   }
 
@@ -426,7 +426,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261231m";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261231n";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
