@@ -13,8 +13,6 @@ window.PEZ_VARIANTES = {
 1509:[[546,"Tallo azul","Blue stem"],[5141,"Tallo rojo","Red stem"],[5154,"Tallo amarillo","Yellow stem"],[5167,"Tallo verde","Green stem"],[5180,"Tallo naranja","Orange stem"]],
 1738:[[547,"Tallo azul","Blue stem"],[5142,"Tallo rojo","Red stem"],[5155,"Tallo amarillo","Yellow stem"],[5168,"Tallo verde","Green stem"],[5181,"Tallo naranja","Orange stem"]],
 2241:[[548,"Tallo azul","Blue stem"],[5143,"Tallo rojo","Red stem"],[5156,"Tallo amarillo","Yellow stem"],[5169,"Tallo verde","Green stem"],[5182,"Tallo naranja","Orange stem"]],
-1494:[[1030,"Verde","Green"],[1031,"Naranja","Orange"],[1032,"Rosa","Pink"],[1033,"Rojo","Red"],[1034,"Amarillo","Yellow"]],
-1495:[[1164,"Azul","Blue"],[1165,"Transparente","Clear"],[1166,"Verde","Green"],[1167,"Rojo","Red"],[1168,"Amarillo","Yellow"]],
 1367:[[1135,"Roja","Red"],[5891,"Naranja","Orange"],[5892,"Granate","Burgundy"]],
 1497:[[1132,"Piel","Tan"],[1130,"Negra","Black"]],
 1498:[[1133,"Amarilla","Yellow"],[1131,"Rosa","Pink"]],
