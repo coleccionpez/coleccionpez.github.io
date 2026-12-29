@@ -123,7 +123,8 @@
   var exclu = function (id) { return (window.PEZ_EXCLUSIVOS || {})[id]; };
   function banderas(id) {
     var p = (window.PEZ_PAISES || {})[id], k = esc(t("codigo")), b = esc(t("sinbase")), x = exclu(id);
-    return (x ? '<span class="exclusivo">' + x.split("").map(function (l) { var n = esc(t("exclu_" + l)); return '<img src="img/banderas/exc-' + l + '.svg" width="32" height="32" alt="' + n + '" title="' + n + '">'; }).join("") + "</span>" : "") + (conCodigo(id) ? '<img class="codigo" src="img/banderas/codigo.svg" width="40" height="40" alt="' + k + '" title="' + k + '">' : "") + (sinBase(id) ? '<img class="codigo sinbase" src="img/banderas/sinbase.svg" width="32" height="32" alt="' + b + '" title="' + b + '">' : "") + (!p ? "" : '<span class="paises">' + p.split(" ").map(function (x) { var k = esc(t("pais_" + x)); return '<img src="img/banderas/' + x + '.svg" width="39" height="26" alt="' + k + '" title="' + k + '">'; }).join("") + "</span>");
+    var ic = (x ? x.split("").map(function (l) { var n = esc(t("exclu_" + l)); return '<img src="img/banderas/exc-' + l + '.svg" width="32" height="32" alt="' + n + '" title="' + n + '">'; }).join("") : "") + (conCodigo(id) ? '<img class="codigo" src="img/banderas/codigo.svg" width="32" height="32" alt="' + k + '" title="' + k + '">' : "") + (sinBase(id) ? '<img class="codigo sinbase" src="img/banderas/sinbase.svg" width="32" height="32" alt="' + b + '" title="' + b + '">' : "");
+    return (ic ? '<span class="exclusivo">' + ic + "</span>" : "") + (!p ? "" : '<span class="paises">' + p.split(" ").map(function (x) { var k = esc(t("pais_" + x)); return '<img src="img/banderas/' + x + '.svg" width="39" height="26" alt="' + k + '" title="' + k + '">'; }).join("") + "</span>");
   }
   /* leyenda encima de unas fichas: explica solo los iconos que se ven en ellas (en el movil no hay raton) */
   function leyenda(caja) {
@@ -424,7 +425,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261230i";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261230l";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
