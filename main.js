@@ -137,7 +137,7 @@
   }
   /* leyenda encima de unas fichas: explica solo los iconos que se ven en ellas (en el movil no hay raton) */
   function leyenda(caja) {
-    var p = caja.previousElementSibling, h = ["exc-f", "exc-v", "exc-l", "exc-s", "exc-t", "exc-c", "exc-w", "codigo", "sinbase", "us", "eu"].filter(function (x) { return caja.querySelector('.foto img[src="img/banderas/' + x + '.svg"]'); });
+    var p = caja.previousElementSibling, h = ["exc-f", "exc-v", "exc-l", "exc-s", "exc-t", "exc-c", "exc-w", "codigo", "sinbase", "us", "eu", "jp"].filter(function (x) { return caja.querySelector('.foto img[src="img/banderas/' + x + '.svg"]'); });
     if (!p || !p.classList.contains("leyenda")) { p = document.createElement("ul"); p.className = "leyenda"; caja.parentNode.insertBefore(p, caja); }
     p.setAttribute("aria-label", t("leyenda")); p.hidden = !h.length;
     p.innerHTML = h.map(function (x) { return '<li><img src="img/banderas/' + x + '.svg" alt="" class="' + (x.length === 2 ? "ban" : "") + '">' + esc(t(x.length === 2 ? "pais_" + x : x.replace("exc-", "exclu_"))) + "</li>"; }).join("");
@@ -434,7 +434,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270101d";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270101f";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

@@ -1,5 +1,9 @@
 /* colores de un mismo PEZ: id del PEZ -> [numero, color, colour]. Foto en img/pez/v/numero.jpg; se marca con el id "v"+numero */
 window.PEZ_VARIANTES = {
+775:[[40775,"Tallo marrón claro (2004)","Light brown stem (2004)"],[30890,"Tallo naranja (2019)","Orange stem (2019)"]],
+781:[[40781,"Tallo rojo (2004)","Red stem (2004)"],[30891,"Tallo amarillo (2019)","Yellow stem (2019)"]],
+783:[[40783,"Tallo amarillo (2004)","Yellow stem (2004)"],[30894,"Tallo granate (2019)","Burgundy stem (2019)"]],
+785:[[40785,"Tallo azul (2004)","Blue stem (2004)"],[30892,"Tallo rojo (2019)","Red stem (2019)"]],
 1944:[[21767,"Cabina marrón","Brown cab"],[21769,"Cabina verde","Green cab"],[26185,"Cabina azul claro","Light blue cab"]],
 1945:[[21744,"Cabina azul","Blue cab"],[21745,"Cabina marrón","Brown cab"],[26124,"Cabina marrón oscuro","Dark brown cab"],[21746,"Cabina verde","Green cab"],[26125,"Cabina verde claro","Light green cab"],[26128,"Cabina verde oscuro","Dark green cab"],[21747,"Cabina naranja","Orange cab"],[21748,"Cabina roja","Red cab"],[21749,"Cabina amarilla","Yellow cab"]],
 2028:[[21728,"Cabina negra, ruedas naranjas, remolque blanco","Black cab, orange wheels, white trailer"],[21729,"Cabina negra, ruedas rojas, remolque blanco","Black cab, red wheels, white trailer"],[21730,"Cabina plata, ruedas naranjas, remolque blanco","Silver cab, orange wheels, white trailer"],[21731,"Cabina plata, ruedas rojas, remolque blanco","Silver cab, red wheels, white trailer"],[25081,"Cabina negra, ruedas naranjas, remolque que brilla","Black cab, orange wheels, glowing trailer"],[25082,"Cabina negra, ruedas rojas, remolque que brilla","Black cab, red wheels, glowing trailer"],[25083,"Cabina plata, ruedas naranjas, remolque que brilla","Silver cab, orange wheels, glowing trailer"],[25084,"Cabina plata, ruedas rojas, remolque que brilla","Silver cab, red wheels, glowing trailer"]],
