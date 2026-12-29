@@ -26,6 +26,7 @@
     var c = porId[(window.PEZ_IGUALES || {})[d[0]]]; if (c) { IGUAL["n" + d[0]] = c.id; porId["n" + d[0]] = c; de2025.push(c); return; }
     var x = { id: "n" + d[0], es: d[1], en: d[2], y: "2025", s: null, g: d[3], f: "img/2025/" + cero(d[0], 3) + ".jpg" }; porId[x.id] = x; nuevos.push(x); de2025.push(x);
   });
+  Object.keys(window.PEZ_JUNTOS || {}).forEach(function (k) { var c = porId[window.PEZ_JUNTOS[k]]; if (c) { IGUAL[k] = c.id; porId[k] = c; } });
   /* las marcas de una novedad repetida pasan a la ficha de su serie (si una dice "lo tengo", vale esa) */
   var canon = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var c = IGUAL[k] || k; if (r[c] !== "t") r[c] = o[k]; }); return r; };
   var TOTAL = S.reduce(function (a, s) { return a + s.d.length; }, 0);
@@ -425,7 +426,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261230o";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20261230p";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
