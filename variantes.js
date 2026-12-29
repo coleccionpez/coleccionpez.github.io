@@ -1,5 +1,7 @@
 /* colores de un mismo PEZ: id del PEZ -> [numero, color, colour]. Foto en img/pez/v/numero.jpg; se marca con el id "v"+numero */
 window.PEZ_VARIANTES = {
+0:[[1580,"Tallo rojo","Red stem"],[91580,"Tallo amarillo","Yellow stem"],[92580,"Tallo azul","Blue stem"]],
+10:[[1582,"Tallo verde","Green stem"],[5843,"Tallo naranja","Orange stem"]],
 1412:[[191,"Azul","Blue"],[195,"Marrón, riendas negras","Brown, black reins"],[199,"Marrón, riendas rojas","Brown, red reins"],[204,"Naranja, crin azul","Orange, blue mane"],[5910,"Naranja, crin azul oscuro","Orange, dark blue mane"],[6036,"Rosa, crin verde","Pink, green mane"],[206,"Morado","Purple"],[208,"Amarillo","Yellow"]],
 1413:[[1108,"Negro","Black"],[1109,"Naranja","Orange"],[1110,"Rojo","Red"]],
 1414:[[182,"Melena marrón","Brown mane"],[183,"Melena roja","Red mane"]],
