@@ -47,7 +47,7 @@
       return { id: x.id, n: String(x.n).slice(0, 60), s: String(x.s).slice(0, 50), y: /^\d{4}$/.test(x.y) ? String(x.y) : "", f: FOTO.test(x.f) ? x.f : "" };
     });
   }
-  function busca(nom) { var k = slug(nom); if (/^(dia-de-la-madre|dia-del-padre|mother-s-day|father-s-day)$/.test(k)) k = "dia-del-padre-madre"; return S.filter(function (s) { return s.k === k || slug(I.serie(s.n, "en")) === k || (s.en && slug(s.en) === k); })[0]; }
+  function busca(nom) { var k = slug(nom); if (/^lilo-(y-)?stitch$/.test(k)) k = "stitch"; if (/^(dia-de-la-madre|dia-del-padre|mother-s-day|father-s-day)$/.test(k)) k = "dia-del-padre-madre"; return S.filter(function (s) { return s.k === k || slug(I.serie(s.n, "en")) === k || (s.en && slug(s.en) === k); })[0]; }
   function monta() {
     Object.keys(porId).forEach(function (k) { if (k[0] === "u") delete porId[k]; });
     S = BASE.slice(); S.forEach(function (s) { s.d = s.d.filter(function (d) { return !d.mio; }); });
@@ -434,7 +434,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270103d";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270104a";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));

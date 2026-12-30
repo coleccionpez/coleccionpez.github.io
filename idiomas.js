@@ -128,7 +128,7 @@ Feliz Navidad=Merry Christmas;Feliz Halloween=Happy Halloween;Feliz Pascua=Happy
 Los Robinsons=Meet the Robinsons;Pantera Rosa=Pink Panther;Barrio Sésamo=Sesame Street;Los Muppets=The Muppets;Animales Locos=Crazy Animals;Patoaventuras=DuckTales;Pinocho=Pinocchio
 Princesa Sofía=Sofia the First;Vecinos Invasores=Over the Hedge;Gente Famosa=Famous People;Los Picapiedra=The Flintstones;La Brújula Dorada=The Golden Compass
 El Señor de los Anillos=The Lord of the Rings;El Mago de Oz=The Wizard of Oz;Edición Limitada=Limited Edition;La Casa de Papel=Money Heist;Juego de Tronos=Game of Thrones
-Comida=Food;Día del Padre / Madre=Father's / Mother's Day;Día de San Patricio=St. Patrick's Day;Osos Amorosos=Care Bears;Lilo y Stitch=Lilo & Stitch;Vaiana=Moana
+Comida=Food;Día del Padre / Madre=Father's / Mother's Day;Día de San Patricio=St. Patrick's Day;Osos Amorosos=Care Bears;Vaiana=Moana
 Pesadilla antes de Navidad=The Nightmare Before Christmas;Astérix y Obélix=Asterix and Obelix;Miraculous=Miraculous`);
 
   /* "Serie/Nombre" manda sobre "Nombre" */
