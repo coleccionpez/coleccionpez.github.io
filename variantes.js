@@ -41,6 +41,7 @@ window.PEZ_VARIANTES = {
 2240:[[545,"Tallo azul","Blue stem"],[5140,"Tallo rojo","Red stem"],[5153,"Tallo amarillo","Yellow stem"],[5166,"Tallo verde","Green stem"],[5179,"Tallo naranja","Orange stem"]],
 2767:[[1159,"Tallo rosa neón","Neon pink stem"],[4871,"Tallo naranja neón","Neon orange stem"],[4872,"Tallo morado neón","Neon purple stem"],[4873,"Tallo amarillo neón","Neon yellow stem"],[4874,"Tallo verde neón","Neon green stem"],[4875,"Tallo azul neón","Neon blue stem"]],
 252:[[7976,"Tallo naranja","Orange stem"],[7935,"Tallo rojo","Red stem"]],
+1158:[[592,"Tallo gris","Grey stem"],[5904,"Tallo lavanda","Lavender stem"]],
 1509:[[546,"Tallo azul","Blue stem"],[5141,"Tallo rojo","Red stem"],[5154,"Tallo amarillo","Yellow stem"],[5167,"Tallo verde","Green stem"],[5180,"Tallo naranja","Orange stem"]],
 1738:[[547,"Tallo azul","Blue stem"],[5142,"Tallo rojo","Red stem"],[5155,"Tallo amarillo","Yellow stem"],[5168,"Tallo verde","Green stem"],[5181,"Tallo naranja","Orange stem"]],
 2241:[[548,"Tallo azul","Blue stem"],[5143,"Tallo rojo","Red stem"],[5156,"Tallo amarillo","Yellow stem"],[5169,"Tallo verde","Green stem"],[5182,"Tallo naranja","Orange stem"]],
