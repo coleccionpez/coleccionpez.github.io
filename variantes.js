@@ -1,5 +1,7 @@
 /* colores de un mismo PEZ: id del PEZ -> [numero, color, colour]. Foto en img/pez/v/numero.jpg; se marca con el id "v"+numero */
 window.PEZ_VARIANTES = {
+1689:[[41689,"Tallo rojo (2017)","Red stem (2017)"],[21690,"Tallo verde (2018)","Green stem (2018)"]],
+2150:[[42150,"Tallo rosa (2025)","Pink stem (2025)"],[22150,"Tallo azul claro (2026)","Light blue stem (2026)"]],
 775:[[40775,"Tallo marrón claro (2004)","Light brown stem (2004)"],[30890,"Tallo naranja (2019)","Orange stem (2019)"]],
 781:[[40781,"Tallo rojo (2004)","Red stem (2004)"],[30891,"Tallo amarillo (2019)","Yellow stem (2019)"]],
 783:[[40783,"Tallo amarillo (2004)","Yellow stem (2004)"],[30894,"Tallo granate (2019)","Burgundy stem (2019)"]],
