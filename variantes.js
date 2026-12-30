@@ -159,5 +159,7 @@ window.PEZ_VARIANTES = {
 2723:[[55051,"Tallo corto","Short stem"],[57784,"Tallo largo","Long stem"]],
 1664:[[55052,"Tallo corto","Short stem"],[57783,"Tallo largo","Long stem"]],
 2724:[[55053,"Tallo corto","Short stem"],[57782,"Tallo largo","Long stem"]],
-1666:[[55685,"Letras negras","Black letters"],[55684,"Letras blancas","White letters"]]
+1666:[[55685,"Letras negras","Black letters"],[55684,"Letras blancas","White letters"]],
+1451:[[50243,"Verde oscuro","Dark green"],[60243,"Verde claro","Light green"]],
+1452:[[50244,"Azul claro","Light blue"],[60244,"Azul oscuro","Dark blue"]]
 };
