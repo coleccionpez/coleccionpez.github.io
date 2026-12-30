@@ -1,6 +1,6 @@
 /* Color de la cabecera de cada serie. Se usa el nombre en espanol del catalogo. */
 window.PEZ_COLORES = {
-"Bob Esponja":"#f7e13b","Pokémon":"#ffcb05","Los Simpson":"#ffd90f","Shrek":"#8fbf2f","Marvel":"#c8101c","Star Wars":"#16181d","Harry Potter":"#7a1020","Las Tortugas Ninja":"#5fb947","Madagascar y los Pingüinos":"#f79a2e","Yo-Kai Watch":"#ff6f5e",
+"Convenciones":"#2f5d8c","Bob Esponja":"#f7e13b","Pokémon":"#ffcb05","Los Simpson":"#ffd90f","Shrek":"#8fbf2f","Marvel":"#c8101c","Star Wars":"#16181d","Harry Potter":"#7a1020","Las Tortugas Ninja":"#5fb947","Madagascar y los Pingüinos":"#f79a2e","Yo-Kai Watch":"#ff6f5e",
 "Mascotas":"#7fc8ee","Super Mario":"#d3121b","Rio":"#1fb5e6","Peanuts":"#ffb81c","Cars":"#c4161c","Aviones":"#ff8b3d","Los Pitufos":"#4fb3f0","Frozen":"#a9dcf5","Toy Story":"#7cc4f2",
 "Mickey Mouse":"#d5121e","Looney Tunes":"#ff8a2b","Monstruos, S.A.":"#7ed0c8","Buscando a Nemo y Dory":"#ff8f33","Trolls":"#ff7fc4","Kung Fu Panda":"#e8a93a","Angry Birds":"#cc1b26","Minions / Gru, mi villano favorito":"#fce029","La Patrulla Canina":"#1553a5","Phineas y Ferb":"#ff9a3c",
 "Ice Age":"#bfe6f5","Peppa Pig":"#f9a8cb","Tom y Jerry":"#93a9bd","Princesas Disney":"#f7b6d6","Winx Club":"#e58ae6","My Little Pony":"#cda2ea","Hello Kitty":"#ff9fb8","Jake y los Piratas de Nunca Jamás":"#46c3b2","Manny Manitas":"#7fc241","Barbie":"#ff79bd",
