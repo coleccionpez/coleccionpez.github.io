@@ -113,7 +113,9 @@
   var nD = function (d) { return d.v ? (d.solo ? "" : nD(d.p) + " · ") + cV(d) : !d.s ? d[lang] : d.mio ? d.n : lang === "en" && d.en ? d.en : I.nombre(d.n, d.s.n, lang); };
   var delCat = {}; BASE.forEach(function (s) { delCat[s.n] = s; });
   var nG = function (g) { var x = g.split("|"); return delCat[g] ? nS(delCat[g]) : lang === "en" ? x[1] || x[0] : x[0]; };
-  var orden = function () { return S.slice().sort(function (a, b) { return nS(a).localeCompare(nS(b), lang, { numeric: true }); }); };
+  /* estas series van siempre al final del catalogo, en este orden; las demas, por abecedario */
+  var AL_FINAL = { "Convenciones": 1, "Otros PEZ": 2, "Peluches PEZ": 3, "PEZ gigantes": 4, "PEZ Interactivos": 5, "PEZ Petz": 6 };
+  var orden = function () { return S.slice().sort(function (a, b) { return (AL_FINAL[a.n] || 0) - (AL_FINAL[b.n] || 0) || nS(a).localeCompare(nS(b), lang, { numeric: true }); }); };
 
   var tAv, deshacer = null;
   function aviso(txt, undo) {
@@ -434,7 +436,7 @@
 
   /* mi-coleccion.html abre la pagina con ?mia=1 y trae lo marcado en el Excel, sin pisar cambios */
   if (/[?&]mia=1/.test(location.search)) {
-    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270107k";
+    var g = document.createElement("script"); g.src = "mi-coleccion.js?v=20270107l";
     g.onload = function () {
       var X = window.PEZ_MIA; X.tengo.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "t"; }); X.busco.forEach(function (i) { if (porId[i] && !M[i]) M[i] = "b"; });
       guarda(); history.replaceState(null, "", location.pathname + location.hash); traduce(); aviso(t("mia"));
