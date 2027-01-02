@@ -1,5 +1,12 @@
 /* colores de un mismo PEZ: id del PEZ -> [numero, color, colour]. Foto en img/pez/v/numero.jpg; se marca con el id "v"+numero */
 window.PEZ_VARIANTES = {
+3026:[[93019,"Crema y negro","Cream and black"],[93001,"Verde","Green"]],
+1332:[[93020,"Rojo","Red"],[93002,"Azul","Blue"],[93003,"Verde","Green"]],
+3027:[[93021,"Rojo y negro","Red and black"],[93004,"Verde y azul claro","Green and light blue"],[93005,"Amarillo transparente","Clear yellow"],[93006,"Verde","Green"],[93007,"Azul y rojo","Blue and red"],[93008,"Rojo y blanco","Red and white"],[93009,"Amarillo","Yellow"],[93010,"Rosa y azul","Pink and blue"]],
+3033:[[93022,"Azul","Blue"],[93011,"Rojo","Red"],[93012,"Marrón","Brown"]],
+3034:[[93023,"Rojo y azul","Red and blue"],[93013,"Azul y rojo","Blue and red"]],
+3035:[[93024,"Verde","Green"],[93014,"Aguamarina","Aqua"],[93015,"Aguamarina y negro","Aqua and black"]],
+3037:[[93025,"Amarillo","Yellow"],[93016,"Rojo","Red"],[93017,"Plateado","Silver"],[93018,"Dorado","Gold"]],
 1689:[[41689,"Tallo rojo (2017)","Red stem (2017)"],[21690,"Tallo verde (2018)","Green stem (2018)"]],
 775:[[40775,"Tallo marrón claro (2004)","Light brown stem (2004)"],[30890,"Tallo naranja (2019)","Orange stem (2019)"]],
 781:[[40781,"Tallo rojo (2004)","Red stem (2004)"],[30891,"Tallo amarillo (2019)","Yellow stem (2019)"]],
